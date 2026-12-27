@@ -455,10 +455,15 @@ test("every bound figure in the corpus agrees with the crate it cites", () => {
  * districts the FY2025 equity list ranks, New Philadelphia's rank and share on it and its FY2026
  * rank, the percentile the Commission's rank-307 example rounds to, the districts at and lowered
  * by the cap, and H.B. 96's one-time Project Support line. The floor was at its count.
+ *
+ * Recomputed at **1320/97** when the 2026 Catalog edition closed FY2026 (#781).
+ * `program/emergency-assistance-to-nonpublic-schools` binds the FY2026 actual the corpus had said
+ * would not exist, and its total and Category 3 share are rebound over five years under keys that
+ * no longer name a span. The floor was at its count.
  */
 test("the corpus binds no fewer figures than it did", () => {
-  expect(bindings.length, "1319 bindings; raise this when you add one").toBeGreaterThanOrEqual(
-    1319,
+  expect(bindings.length, "1320 bindings; raise this when you add one").toBeGreaterThanOrEqual(
+    1320,
   );
   expect(
     corpus.nodes.filter((node) => node.figures.length > 0).length,

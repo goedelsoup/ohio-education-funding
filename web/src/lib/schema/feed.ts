@@ -1707,7 +1707,7 @@ const NonpublicSupportLineSchema = z
 /**
  * One federal channel to nonpublic school pupils, beside Category 3 and never inside it.
  *
- * Each is at its own year under its own series: EANS closed after FY2025 and the IDEA allocation
+ * Each is at its own year under its own series: EANS last spent in FY2026 and the IDEA allocation
  * panel stops at FY2024, so neither shares Category 3's year or each other's.
  */
 const NonpublicFederalSchema = z
@@ -1781,8 +1781,8 @@ const NonpublicSupportSchema = z
     fiscal_year: z.number().int(),
     /**
      * Whether `fiscal_year`'s amounts are an `appropriation`, an `adjusted` appropriation or an
-     * `actual`. The last two years of the ledger this is read from are appropriations, so a
-     * consumer should expect the first and must not present it as money spent.
+     * `actual`. The last year or two of the ledger this is read from are appropriations, enacted
+     * or adjusted, so a consumer should expect either and must not present it as money spent.
      */
     kind: z.string().min(1),
     total: z.number(),

@@ -24,7 +24,7 @@ used-by:
 `https://www.lsc.ohio.gov/assets/organizations/legislative-service-commission/files/{year}-catalog-of-budget-line-items-edu.pdf`,
 indexed at `/budget/catalog-of-budget-line-items`. 200 KB–750 KB per edition.
 
-**Editions held: eighteen.** 2006, and 2008 through 2025, less 2012. There is no 2007 edition — a
+**Editions held: nineteen.** 2006, and 2008 through 2026, less 2012. There is no 2007 edition — a
 genuine 404. **There is no 2012 edition either**, which is less obvious: that URL resolves and
 returns a PDF, and it is the 2011 document byte for byte. See *One document, two names* below.
 

@@ -12047,3 +12047,543 @@ edition,fund,ali,name,fiscal_year,kind,amount
 2025,3Z30,200645,Consolidated Federal Grant Administration,2025,actual,12496100
 2025,3Z30,200645,Consolidated Federal Grant Administration,2026,appropriation,15000000
 2025,3Z30,200645,Consolidated Federal Grant Administration,2027,appropriation,15000000
+2026,GRF,200321,Operating Expenses,2022,actual,15092002
+2026,GRF,200321,Operating Expenses,2023,actual,15098184
+2026,GRF,200321,Operating Expenses,2024,actual,15378176
+2026,GRF,200321,Operating Expenses,2025,actual,14932080
+2026,GRF,200321,Operating Expenses,2026,actual,14144247
+2026,GRF,200321,Operating Expenses,2027,adjusted,15433399
+2026,GRF,200408,Early Childhood Education,2022,actual,59336017
+2026,GRF,200408,Early Childhood Education,2023,actual,64038422
+2026,GRF,200408,Early Childhood Education,2024,actual,112723609
+2026,GRF,200408,Early Childhood Education,2025,actual,40872330
+2026,GRF,200408,Early Childhood Education,2026,actual,0
+2026,GRF,200408,Early Childhood Education,2027,adjusted,0
+2026,GRF,200416,Career Technical Education,2022,actual,0
+2026,GRF,200416,Career Technical Education,2023,actual,0
+2026,GRF,200416,Career Technical Education,2024,actual,0
+2026,GRF,200416,Career Technical Education,2025,actual,0
+2026,GRF,200416,Career Technical Education,2026,actual,2399261
+2026,GRF,200416,Career Technical Education,2027,adjusted,2500000
+2026,GRF,200420,Information Technology Development and Support,2022,actual,3580723
+2026,GRF,200420,Information Technology Development and Support,2023,actual,3779712
+2026,GRF,200420,Information Technology Development and Support,2024,actual,3917570
+2026,GRF,200420,Information Technology Development and Support,2025,actual,4114989
+2026,GRF,200420,Information Technology Development and Support,2026,actual,4056381
+2026,GRF,200420,Information Technology Development and Support,2027,adjusted,4316527
+2026,GRF,200422,School Management Assistance,2022,actual,2467395
+2026,GRF,200422,School Management Assistance,2023,actual,2387889
+2026,GRF,200422,School Management Assistance,2024,actual,2870058
+2026,GRF,200422,School Management Assistance,2025,actual,2624818
+2026,GRF,200422,School Management Assistance,2026,actual,2412809
+2026,GRF,200422,School Management Assistance,2027,adjusted,2800000
+2026,GRF,200424,Policy Analysis,2022,actual,353023
+2026,GRF,200424,Policy Analysis,2023,actual,494953
+2026,GRF,200424,Policy Analysis,2024,actual,467332
+2026,GRF,200424,Policy Analysis,2025,actual,407920
+2026,GRF,200424,Policy Analysis,2026,actual,561749
+2026,GRF,200424,Policy Analysis,2027,adjusted,516419
+2026,GRF,200426,Ohio Educational Computer Network,2022,actual,14837387
+2026,GRF,200426,Ohio Educational Computer Network,2023,actual,14094348
+2026,GRF,200426,Ohio Educational Computer Network,2024,actual,17566442
+2026,GRF,200426,Ohio Educational Computer Network,2025,actual,22206244
+2026,GRF,200426,Ohio Educational Computer Network,2026,actual,18142281
+2026,GRF,200426,Ohio Educational Computer Network,2027,adjusted,18994000
+2026,GRF,200427,Academic Standards,2022,actual,4335791
+2026,GRF,200427,Academic Standards,2023,actual,3853792
+2026,GRF,200427,Academic Standards,2024,actual,4406048
+2026,GRF,200427,Academic Standards,2025,actual,4452382
+2026,GRF,200427,Academic Standards,2026,actual,5035677
+2026,GRF,200427,Academic Standards,2027,adjusted,5429033
+2026,GRF,200437,Student Assessment,2022,actual,57574632
+2026,GRF,200437,Student Assessment,2023,actual,46158073
+2026,GRF,200437,Student Assessment,2024,actual,54491057
+2026,GRF,200437,Student Assessment,2025,actual,72532480
+2026,GRF,200437,Student Assessment,2026,actual,35062167
+2026,GRF,200437,Student Assessment,2027,adjusted,50882346
+2026,GRF,200439,Accountability/Report Cards,2022,actual,6732972
+2026,GRF,200439,Accountability/Report Cards,2023,actual,6580690
+2026,GRF,200439,Accountability/Report Cards,2024,actual,6638062
+2026,GRF,200439,Accountability/Report Cards,2025,actual,5224551
+2026,GRF,200439,Accountability/Report Cards,2026,actual,8831632
+2026,GRF,200439,Accountability/Report Cards,2027,adjusted,7437742
+2026,GRF,200442,Child Care Licensing,2022,actual,2110046
+2026,GRF,200442,Child Care Licensing,2023,actual,2145854
+2026,GRF,200442,Child Care Licensing,2024,actual,2906434
+2026,GRF,200442,Child Care Licensing,2025,actual,110288
+2026,GRF,200442,Child Care Licensing,2026,actual,0
+2026,GRF,200442,Child Care Licensing,2027,adjusted,0
+2026,GRF,200446,Education Management Information System,2022,actual,8126320
+2026,GRF,200446,Education Management Information System,2023,actual,8367051
+2026,GRF,200446,Education Management Information System,2024,actual,9307230
+2026,GRF,200446,Education Management Information System,2025,actual,9381883
+2026,GRF,200446,Education Management Information System,2026,actual,9975102
+2026,GRF,200446,Education Management Information System,2027,adjusted,10325278
+2026,GRF,200448,Educator and Principal Preparation,2022,actual,4712251
+2026,GRF,200448,Educator and Principal Preparation,2023,actual,4015290
+2026,GRF,200448,Educator and Principal Preparation,2024,actual,3504563
+2026,GRF,200448,Educator and Principal Preparation,2025,actual,5227379
+2026,GRF,200448,Educator and Principal Preparation,2026,actual,5354193
+2026,GRF,200448,Educator and Principal Preparation,2027,adjusted,4676754
+2026,GRF,200455,Community Schools and Choice Programs,2022,actual,3809124
+2026,GRF,200455,Community Schools and Choice Programs,2023,actual,3557895
+2026,GRF,200455,Community Schools and Choice Programs,2024,actual,3910360
+2026,GRF,200455,Community Schools and Choice Programs,2025,actual,3860667
+2026,GRF,200455,Community Schools and Choice Programs,2026,actual,3623558
+2026,GRF,200455,Community Schools and Choice Programs,2027,adjusted,4446705
+2026,GRF,200457,STEM Initiatives,2022,actual,320000
+2026,GRF,200457,STEM Initiatives,2023,actual,0
+2026,GRF,200457,STEM Initiatives,2024,actual,500000
+2026,GRF,200457,STEM Initiatives,2025,actual,0
+2026,GRF,200457,STEM Initiatives,2026,actual,500000
+2026,GRF,200457,STEM Initiatives,2027,adjusted,500000
+2026,GRF,200465,Education Technology Resources,2022,actual,4410739
+2026,GRF,200465,Education Technology Resources,2023,actual,5023987
+2026,GRF,200465,Education Technology Resources,2024,actual,5170325
+2026,GRF,200465,Education Technology Resources,2025,actual,4937771
+2026,GRF,200465,Education Technology Resources,2026,actual,2146720
+2026,GRF,200465,Education Technology Resources,2027,adjusted,2906346
+2026,GRF,200478,Industry-Recognized Credentials High School Students,2022,actual,15415810
+2026,GRF,200478,Industry-Recognized Credentials High School Students,2023,actual,17518690
+2026,GRF,200478,Industry-Recognized Credentials High School Students,2024,actual,16000000
+2026,GRF,200478,Industry-Recognized Credentials High School Students,2025,actual,15998179
+2026,GRF,200478,Industry-Recognized Credentials High School Students,2026,actual,15998364
+2026,GRF,200478,Industry-Recognized Credentials High School Students,2027,adjusted,16000000
+2026,GRF,200492,College Credit Plus - Auxiliary Funding,2022,actual,0
+2026,GRF,200492,College Credit Plus - Auxiliary Funding,2023,actual,0
+2026,GRF,200492,College Credit Plus - Auxiliary Funding,2024,actual,0
+2026,GRF,200492,College Credit Plus - Auxiliary Funding,2025,actual,904000
+2026,GRF,200492,College Credit Plus - Auxiliary Funding,2026,actual,2174000
+2026,GRF,200492,College Credit Plus - Auxiliary Funding,2027,adjusted,0
+2026,GRF,200502,Pupil Transportation,2022,actual,605178506
+2026,GRF,200502,Pupil Transportation,2023,actual,662874978
+2026,GRF,200502,Pupil Transportation,2024,actual,747152516
+2026,GRF,200502,Pupil Transportation,2025,actual,797128237
+2026,GRF,200502,Pupil Transportation,2026,actual,841788828
+2026,GRF,200502,Pupil Transportation,2027,adjusted,959429701
+2026,GRF,200505,School Meal Programs,2022,actual,8963500
+2026,GRF,200505,School Meal Programs,2023,actual,8963500
+2026,GRF,200505,School Meal Programs,2024,actual,11368379
+2026,GRF,200505,School Meal Programs,2025,actual,13883797
+2026,GRF,200505,School Meal Programs,2026,actual,11853427
+2026,GRF,200505,School Meal Programs,2027,adjusted,13163000
+2026,GRF,200511,Auxiliary Services,2022,actual,156052027
+2026,GRF,200511,Auxiliary Services,2023,actual,158189613
+2026,GRF,200511,Auxiliary Services,2024,actual,162864614
+2026,GRF,200511,Auxiliary Services,2025,actual,166816769
+2026,GRF,200511,Auxiliary Services,2026,actual,170413427
+2026,GRF,200511,Auxiliary Services,2027,adjusted,172262613
+2026,GRF,200532,Nonpublic Administrative Cost Reimbursement,2022,actual,70759968
+2026,GRF,200532,Nonpublic Administrative Cost Reimbursement,2023,actual,71500744
+2026,GRF,200532,Nonpublic Administrative Cost Reimbursement,2024,actual,73440062
+2026,GRF,200532,Nonpublic Administrative Cost Reimbursement,2025,actual,75337397
+2026,GRF,200532,Nonpublic Administrative Cost Reimbursement,2026,actual,76773006
+2026,GRF,200532,Nonpublic Administrative Cost Reimbursement,2027,adjusted,77824960
+2026,GRF,200540,Special Education Enhancements,2022,actual,166803554
+2026,GRF,200540,Special Education Enhancements,2023,actual,185481170
+2026,GRF,200540,Special Education Enhancements,2024,actual,194941895
+2026,GRF,200540,Special Education Enhancements,2025,actual,195160040
+2026,GRF,200540,Special Education Enhancements,2026,actual,192625793
+2026,GRF,200540,Special Education Enhancements,2027,adjusted,193272426
+2026,GRF,200545,Career-Technical Education Enhancements,2022,actual,12633678
+2026,GRF,200545,Career-Technical Education Enhancements,2023,actual,16952376
+2026,GRF,200545,Career-Technical Education Enhancements,2024,actual,18616591
+2026,GRF,200545,Career-Technical Education Enhancements,2025,actual,22434710
+2026,GRF,200545,Career-Technical Education Enhancements,2026,actual,11668876
+2026,GRF,200545,Career-Technical Education Enhancements,2027,adjusted,13413000
+2026,GRF,200550,Foundation Funding - All Students,2022,actual,6957669288
+2026,GRF,200550,Foundation Funding - All Students,2023,actual,7118107449
+2026,GRF,200550,Foundation Funding - All Students,2024,actual,7975003597
+2026,GRF,200550,Foundation Funding - All Students,2025,actual,8345695915
+2026,GRF,200550,Foundation Funding - All Students,2026,actual,8475362833
+2026,GRF,200550,Foundation Funding - All Students,2027,adjusted,8733217991
+2026,GRF,200566,Literacy Improvement,2022,actual,1242302
+2026,GRF,200566,Literacy Improvement,2023,actual,1550971
+2026,GRF,200566,Literacy Improvement,2024,actual,1818111
+2026,GRF,200566,Literacy Improvement,2025,actual,1419645
+2026,GRF,200566,Literacy Improvement,2026,actual,2499924
+2026,GRF,200566,Literacy Improvement,2027,adjusted,2500000
+2026,GRF,200572,Adult Education Programs,2022,actual,7440279
+2026,GRF,200572,Adult Education Programs,2023,actual,9975059
+2026,GRF,200572,Adult Education Programs,2024,actual,11176818
+2026,GRF,200572,Adult Education Programs,2025,actual,11324428
+2026,GRF,200572,Adult Education Programs,2026,actual,8689771
+2026,GRF,200572,Adult Education Programs,2027,adjusted,15688404
+2026,GRF,200574,Half-Mill Maintenance Equalization,2022,actual,17301055
+2026,GRF,200574,Half-Mill Maintenance Equalization,2023,actual,15146256
+2026,GRF,200574,Half-Mill Maintenance Equalization,2024,actual,13657997
+2026,GRF,200574,Half-Mill Maintenance Equalization,2025,actual,10358000
+2026,GRF,200574,Half-Mill Maintenance Equalization,2026,actual,6420640
+2026,GRF,200574,Half-Mill Maintenance Equalization,2027,adjusted,6152450
+2026,GRF,200576,Adaptive Sports Program,2022,actual,250000
+2026,GRF,200576,Adaptive Sports Program,2023,actual,250000
+2026,GRF,200576,Adaptive Sports Program,2024,actual,250000
+2026,GRF,200576,Adaptive Sports Program,2025,actual,250000
+2026,GRF,200576,Adaptive Sports Program,2026,actual,400000
+2026,GRF,200576,Adaptive Sports Program,2027,adjusted,400000
+2026,GRF,200597,Program and Project Support,2022,actual,3800000
+2026,GRF,200597,Program and Project Support,2023,actual,3800000
+2026,GRF,200597,Program and Project Support,2024,actual,9305189
+2026,GRF,200597,Program and Project Support,2025,actual,8555189
+2026,GRF,200597,Program and Project Support,2026,actual,2850000
+2026,GRF,200597,Program and Project Support,2027,adjusted,2750000
+2026,GRF,657401,Medicaid in Schools,2022,actual,321819
+2026,GRF,657401,Medicaid in Schools,2023,actual,303744
+2026,GRF,657401,Medicaid in Schools,2024,actual,319713
+2026,GRF,657401,Medicaid in Schools,2025,actual,199439
+2026,GRF,657401,Medicaid in Schools,2026,actual,3877
+2026,GRF,657401,Medicaid in Schools,2027,adjusted,0
+2026,4520,200638,Charges and Reimbursements,2022,actual,507848
+2026,4520,200638,Charges and Reimbursements,2023,actual,501998
+2026,4520,200638,Charges and Reimbursements,2024,actual,834101
+2026,4520,200638,Charges and Reimbursements,2025,actual,786233
+2026,4520,200638,Charges and Reimbursements,2026,actual,440958
+2026,4520,200638,Charges and Reimbursements,2027,adjusted,1500000
+2026,4L20,200681,Teacher Certification and Licensure,2022,actual,12227102
+2026,4L20,200681,Teacher Certification and Licensure,2023,actual,12768475
+2026,4L20,200681,Teacher Certification and Licensure,2024,actual,6652988
+2026,4L20,200681,Teacher Certification and Licensure,2025,actual,22071
+2026,4L20,200681,Teacher Certification and Licensure,2026,actual,0
+2026,4L20,200681,Teacher Certification and Licensure,2027,adjusted,0
+2026,5980,200659,Auxiliary Services Reimbursement,2022,actual,542449
+2026,5980,200659,Auxiliary Services Reimbursement,2023,actual,383481
+2026,5980,200659,Auxiliary Services Reimbursement,2024,actual,573700
+2026,5980,200659,Auxiliary Services Reimbursement,2025,actual,534753
+2026,5980,200659,Auxiliary Services Reimbursement,2026,actual,565465
+2026,5980,200659,Auxiliary Services Reimbursement,2027,adjusted,650000
+2026,5BX1,200415,High School Financial Literacy,2022,actual,0
+2026,5BX1,200415,High School Financial Literacy,2023,actual,0
+2026,5BX1,200415,High School Financial Literacy,2024,actual,0
+2026,5BX1,200415,High School Financial Literacy,2025,actual,2112
+2026,5BX1,200415,High School Financial Literacy,2026,actual,583
+2026,5BX1,200415,High School Financial Literacy,2027,adjusted,0
+2026,5CV1,200632,Coronavirus Relief - Rural and Small Town School Districts,2022,actual,712510
+2026,5CV1,200632,Coronavirus Relief - Rural and Small Town School Districts,2023,actual,0
+2026,5CV1,200632,Coronavirus Relief - Rural and Small Town School Districts,2024,actual,0
+2026,5CV1,200632,Coronavirus Relief - Rural and Small Town School Districts,2025,actual,0
+2026,5CV1,200632,Coronavirus Relief - Rural and Small Town School Districts,2026,actual,0
+2026,5CV1,200632,Coronavirus Relief - Rural and Small Town School Districts,2027,adjusted,0
+2026,5CV1,200642,Coronavirus Relief - Suburban School Districts,2022,actual,437236
+2026,5CV1,200642,Coronavirus Relief - Suburban School Districts,2023,actual,0
+2026,5CV1,200642,Coronavirus Relief - Suburban School Districts,2024,actual,0
+2026,5CV1,200642,Coronavirus Relief - Suburban School Districts,2025,actual,0
+2026,5CV1,200642,Coronavirus Relief - Suburban School Districts,2026,actual,0
+2026,5CV1,200642,Coronavirus Relief - Suburban School Districts,2027,adjusted,0
+2026,5CV1,200643,Coronavirus Relief - Urban School Districts,2022,actual,798455
+2026,5CV1,200643,Coronavirus Relief - Urban School Districts,2023,actual,0
+2026,5CV1,200643,Coronavirus Relief - Urban School Districts,2024,actual,0
+2026,5CV1,200643,Coronavirus Relief - Urban School Districts,2025,actual,0
+2026,5CV1,200643,Coronavirus Relief - Urban School Districts,2026,actual,0
+2026,5CV1,200643,Coronavirus Relief - Urban School Districts,2027,adjusted,0
+2026,5CV1,200647,Coronavirus Relief - School Connectivity,2022,actual,10291459
+2026,5CV1,200647,Coronavirus Relief - School Connectivity,2023,actual,0
+2026,5CV1,200647,Coronavirus Relief - School Connectivity,2024,actual,0
+2026,5CV1,200647,Coronavirus Relief - School Connectivity,2025,actual,0
+2026,5CV1,200647,Coronavirus Relief - School Connectivity,2026,actual,0
+2026,5CV1,200647,Coronavirus Relief - School Connectivity,2027,adjusted,0
+2026,5CV1,200650,Coronavirus Relief - Other Education Entities,2022,actual,1284250
+2026,5CV1,200650,Coronavirus Relief - Other Education Entities,2023,actual,0
+2026,5CV1,200650,Coronavirus Relief - Other Education Entities,2024,actual,0
+2026,5CV1,200650,Coronavirus Relief - Other Education Entities,2025,actual,0
+2026,5CV1,200650,Coronavirus Relief - Other Education Entities,2026,actual,0
+2026,5CV1,200650,Coronavirus Relief - Other Education Entities,2027,adjusted,0
+2026,5H30,200687,School District Solvency Assistance,2022,actual,0
+2026,5H30,200687,School District Solvency Assistance,2023,actual,0
+2026,5H30,200687,School District Solvency Assistance,2024,actual,10758000
+2026,5H30,200687,School District Solvency Assistance,2025,actual,2994000
+2026,5H30,200687,School District Solvency Assistance,2026,actual,0
+2026,5H30,200687,School District Solvency Assistance,2027,adjusted,2000000
+2026,5KX0,200691,Ohio School Sponsorship Program,2022,actual,859793
+2026,5KX0,200691,Ohio School Sponsorship Program,2023,actual,925247
+2026,5KX0,200691,Ohio School Sponsorship Program,2024,actual,920447
+2026,5KX0,200691,Ohio School Sponsorship Program,2025,actual,942545
+2026,5KX0,200691,Ohio School Sponsorship Program,2026,actual,1352323
+2026,5KX0,200691,Ohio School Sponsorship Program,2027,adjusted,2900000
+2026,5MM0,200677,Child Nutrition Refunds,2022,actual,41707
+2026,5MM0,200677,Child Nutrition Refunds,2023,actual,0
+2026,5MM0,200677,Child Nutrition Refunds,2024,actual,0
+2026,5MM0,200677,Child Nutrition Refunds,2025,actual,258089
+2026,5MM0,200677,Child Nutrition Refunds,2026,actual,331362
+2026,5MM0,200677,Child Nutrition Refunds,2027,adjusted,550000
+2026,5U20,200685,National Education Statistics,2022,actual,155128
+2026,5U20,200685,National Education Statistics,2023,actual,174668
+2026,5U20,200685,National Education Statistics,2024,actual,142841
+2026,5U20,200685,National Education Statistics,2025,actual,164553
+2026,5U20,200685,National Education Statistics,2026,actual,173066
+2026,5U20,200685,National Education Statistics,2027,adjusted,185000
+2026,5VS0,200604,Foundation Funding - All Students,2022,actual,500000000
+2026,5VS0,200604,Foundation Funding - All Students,2023,actual,600000000
+2026,5VS0,200604,Foundation Funding - All Students,2024,actual,600000000
+2026,5VS0,200604,Foundation Funding - All Students,2025,actual,600000000
+2026,5VS0,200604,Foundation Funding - All Students,2026,actual,600000000
+2026,5VS0,200604,Foundation Funding - All Students,2027,adjusted,600000000
+2026,5VU0,200663,School Bus Purchase,2022,actual,6905467
+2026,5VU0,200663,School Bus Purchase,2023,actual,33570066
+2026,5VU0,200663,School Bus Purchase,2024,actual,12244731
+2026,5VU0,200663,School Bus Purchase,2025,actual,794999
+2026,5VU0,200663,School Bus Purchase,2026,actual,100957
+2026,5VU0,200663,School Bus Purchase,2027,adjusted,0
+2026,5YO0,200491,Public and Nonpublic Education Support,2022,actual,0
+2026,5YO0,200491,Public and Nonpublic Education Support,2023,actual,0
+2026,5YO0,200491,Public and Nonpublic Education Support,2024,actual,193800000
+2026,5YO0,200491,Public and Nonpublic Education Support,2025,actual,196200000
+2026,5YO0,200491,Public and Nonpublic Education Support,2026,actual,171200000
+2026,5YO0,200491,Public and Nonpublic Education Support,2027,adjusted,171200000
+2026,6200,200615,Educational Improvement Grants,2022,actual,225885
+2026,6200,200615,Educational Improvement Grants,2023,actual,47892
+2026,6200,200615,Educational Improvement Grants,2024,actual,501693
+2026,6200,200615,Educational Improvement Grants,2025,actual,846116
+2026,6200,200615,Educational Improvement Grants,2026,actual,370509
+2026,6200,200615,Educational Improvement Grants,2027,adjusted,600000
+2026,1380,200606,Information Technology Development and Support,2022,actual,10024421
+2026,1380,200606,Information Technology Development and Support,2023,actual,11366079
+2026,1380,200606,Information Technology Development and Support,2024,actual,15749284
+2026,1380,200606,Information Technology Development and Support,2025,actual,14569024
+2026,1380,200606,Information Technology Development and Support,2026,actual,16233786
+2026,1380,200606,Information Technology Development and Support,2027,adjusted,18597721
+2026,4R70,200695,Indirect Operational Support,2022,actual,7893404
+2026,4R70,200695,Indirect Operational Support,2023,actual,8012335
+2026,4R70,200695,Indirect Operational Support,2024,actual,9285390
+2026,4R70,200695,Indirect Operational Support,2025,actual,8795769
+2026,4R70,200695,Indirect Operational Support,2026,actual,9916402
+2026,4R70,200695,Indirect Operational Support,2027,adjusted,10166435
+2026,4V70,200633,Interagency Program Support,2022,actual,5531321
+2026,4V70,200633,Interagency Program Support,2023,actual,5533444
+2026,4V70,200633,Interagency Program Support,2024,actual,1460078
+2026,4V70,200633,Interagency Program Support,2025,actual,1730465
+2026,4V70,200633,Interagency Program Support,2026,actual,349484
+2026,4V70,200633,Interagency Program Support,2027,adjusted,3000000
+2026,7017,200413,School Bus Safety,2022,actual,0
+2026,7017,200413,School Bus Safety,2023,actual,0
+2026,7017,200413,School Bus Safety,2024,actual,0
+2026,7017,200413,School Bus Safety,2025,actual,0
+2026,7017,200413,School Bus Safety,2026,actual,2444931
+2026,7017,200413,School Bus Safety,2027,adjusted,0
+2026,7017,200602,School Climate Grants,2022,actual,99639
+2026,7017,200602,School Climate Grants,2023,actual,0
+2026,7017,200602,School Climate Grants,2024,actual,0
+2026,7017,200602,School Climate Grants,2025,actual,0
+2026,7017,200602,School Climate Grants,2026,actual,0
+2026,7017,200602,School Climate Grants,2027,adjusted,0
+2026,7017,200611,Education Studies,2022,actual,384663
+2026,7017,200611,Education Studies,2023,actual,935373
+2026,7017,200611,Education Studies,2024,actual,0
+2026,7017,200611,Education Studies,2025,actual,499944
+2026,7017,200611,Education Studies,2026,actual,0
+2026,7017,200611,Education Studies,2027,adjusted,0
+2026,7017,200612,Foundation Funding - All Students,2022,actual,1264200000
+2026,7017,200612,Foundation Funding - All Students,2023,actual,1242500000
+2026,7017,200612,Foundation Funding - All Students,2024,actual,1274945000
+2026,7017,200612,Foundation Funding - All Students,2025,actual,1323945000
+2026,7017,200612,Foundation Funding - All Students,2026,actual,1436583202
+2026,7017,200612,Foundation Funding - All Students,2027,adjusted,1398174884
+2026,7017,200614,Accelerate Great Schools,2022,actual,1500000
+2026,7017,200614,Accelerate Great Schools,2023,actual,1500000
+2026,7017,200614,Accelerate Great Schools,2024,actual,1500000
+2026,7017,200614,Accelerate Great Schools,2025,actual,1500000
+2026,7017,200614,Accelerate Great Schools,2026,actual,1500000
+2026,7017,200614,Accelerate Great Schools,2027,adjusted,1500000
+2026,7017,200631,Quality Community and Independent STEM Schools Support,2022,actual,63907752
+2026,7017,200631,Quality Community and Independent STEM Schools Support,2023,actual,54000000
+2026,7017,200631,Quality Community and Independent STEM Schools Support,2024,actual,87586345
+2026,7017,200631,Quality Community and Independent STEM Schools Support,2025,actual,102453004
+2026,7017,200631,Quality Community and Independent STEM Schools Support,2026,actual,114999999
+2026,7017,200631,Quality Community and Independent STEM Schools Support,2027,adjusted,125000000
+2026,7017,200684,Community School Facilities,2022,actual,41999999
+2026,7017,200684,Community School Facilities,2023,actual,41999999
+2026,7017,200684,Community School Facilities,2024,actual,87054890
+2026,7017,200684,Community School Facilities,2025,actual,88554999
+2026,7017,200684,Community School Facilities,2026,actual,90155000
+2026,7017,200684,Community School Facilities,2027,adjusted,90155000
+2026,3670,200607,School Food Services,2022,actual,8072739
+2026,3670,200607,School Food Services,2023,actual,8001280
+2026,3670,200607,School Food Services,2024,actual,10002729
+2026,3670,200607,School Food Services,2025,actual,11761830
+2026,3670,200607,School Food Services,2026,actual,11229082
+2026,3670,200607,School Food Services,2027,adjusted,13379350
+2026,3700,200624,Education of Exceptional Children,2022,actual,1084280
+2026,3700,200624,Education of Exceptional Children,2023,actual,767121
+2026,3700,200624,Education of Exceptional Children,2024,actual,1681518
+2026,3700,200624,Education of Exceptional Children,2025,actual,1934140
+2026,3700,200624,Education of Exceptional Children,2026,actual,2609131
+2026,3700,200624,Education of Exceptional Children,2027,adjusted,1750000
+2026,3AF0,657601,Schools Medicaid Administrative Claims,2022,actual,125940
+2026,3AF0,657601,Schools Medicaid Administrative Claims,2023,actual,126872
+2026,3AF0,657601,Schools Medicaid Administrative Claims,2024,actual,80686
+2026,3AF0,657601,Schools Medicaid Administrative Claims,2025,actual,154480
+2026,3AF0,657601,Schools Medicaid Administrative Claims,2026,actual,106060
+2026,3AF0,657601,Schools Medicaid Administrative Claims,2027,adjusted,150000
+2026,3AN0,200671,School Improvement Grants,2022,actual,6761034
+2026,3AN0,200671,School Improvement Grants,2023,actual,1411268
+2026,3AN0,200671,School Improvement Grants,2024,actual,0
+2026,3AN0,200671,School Improvement Grants,2025,actual,0
+2026,3AN0,200671,School Improvement Grants,2026,actual,0
+2026,3AN0,200671,School Improvement Grants,2027,adjusted,0
+2026,3C50,200661,Early Childhood Education,2022,actual,13243537
+2026,3C50,200661,Early Childhood Education,2023,actual,12672680
+2026,3C50,200661,Early Childhood Education,2024,actual,14085075
+2026,3C50,200661,Early Childhood Education,2025,actual,7745811
+2026,3C50,200661,Early Childhood Education,2026,actual,0
+2026,3C50,200661,Early Childhood Education,2027,adjusted,0
+2026,3EH0,200620,Migrant Education,2022,actual,1695893
+2026,3EH0,200620,Migrant Education,2023,actual,1759948
+2026,3EH0,200620,Migrant Education,2024,actual,1486528
+2026,3EH0,200620,Migrant Education,2025,actual,959335
+2026,3EH0,200620,Migrant Education,2026,actual,1051711
+2026,3EH0,200620,Migrant Education,2027,adjusted,1700000
+2026,3EJ0,200622,Homeless Children Education,2022,actual,2499031
+2026,3EJ0,200622,Homeless Children Education,2023,actual,2751245
+2026,3EJ0,200622,Homeless Children Education,2024,actual,3596332
+2026,3EJ0,200622,Homeless Children Education,2025,actual,3990553
+2026,3EJ0,200622,Homeless Children Education,2026,actual,4176350
+2026,3EJ0,200622,Homeless Children Education,2027,adjusted,5112380
+2026,3FE0,200669,Striving Readers,2022,actual,1581128
+2026,3FE0,200669,Striving Readers,2023,actual,264099
+2026,3FE0,200669,Striving Readers,2024,actual,0
+2026,3FE0,200669,Striving Readers,2025,actual,0
+2026,3FE0,200669,Striving Readers,2026,actual,0
+2026,3FE0,200669,Striving Readers,2027,adjusted,0
+2026,3GE0,200674,Summer Food Service Program,2022,actual,37122119
+2026,3GE0,200674,Summer Food Service Program,2023,actual,12169517
+2026,3GE0,200674,Summer Food Service Program,2024,actual,16553719
+2026,3GE0,200674,Summer Food Service Program,2025,actual,20738513
+2026,3GE0,200674,Summer Food Service Program,2026,actual,23754670
+2026,3GE0,200674,Summer Food Service Program,2027,adjusted,31000000
+2026,3GG0,200676,Fresh Fruit and Vegetable Program,2022,actual,3703160
+2026,3GG0,200676,Fresh Fruit and Vegetable Program,2023,actual,4264922
+2026,3GG0,200676,Fresh Fruit and Vegetable Program,2024,actual,4629886
+2026,3GG0,200676,Fresh Fruit and Vegetable Program,2025,actual,5983043
+2026,3GG0,200676,Fresh Fruit and Vegetable Program,2026,actual,5587308
+2026,3GG0,200676,Fresh Fruit and Vegetable Program,2027,adjusted,6000000
+2026,3HF0,200649,Federal Education Grants,2022,actual,4987613
+2026,3HF0,200649,Federal Education Grants,2023,actual,4497795
+2026,3HF0,200649,Federal Education Grants,2024,actual,4178560
+2026,3HF0,200649,Federal Education Grants,2025,actual,4194553
+2026,3HF0,200649,Federal Education Grants,2026,actual,3534420
+2026,3HF0,200649,Federal Education Grants,2027,adjusted,5000000
+2026,3HI0,200634,Student Support and Academic Enrichment,2022,actual,38489271
+2026,3HI0,200634,Student Support and Academic Enrichment,2023,actual,40262025
+2026,3HI0,200634,Student Support and Academic Enrichment,2024,actual,62799045
+2026,3HI0,200634,Student Support and Academic Enrichment,2025,actual,65963091
+2026,3HI0,200634,Student Support and Academic Enrichment,2026,actual,58148053
+2026,3HI0,200634,Student Support and Academic Enrichment,2027,adjusted,50604930
+2026,3HL0,200678,Comprehensive Literacy State Development Program,2022,actual,8859329
+2026,3HL0,200678,Comprehensive Literacy State Development Program,2023,actual,10430828
+2026,3HL0,200678,Comprehensive Literacy State Development Program,2024,actual,12693512
+2026,3HL0,200678,Comprehensive Literacy State Development Program,2025,actual,4908721
+2026,3HL0,200678,Comprehensive Literacy State Development Program,2026,actual,6578547
+2026,3HL0,200678,Comprehensive Literacy State Development Program,2027,adjusted,14630000
+2026,3HQ0,200500,Governor's Emergency Education Relief - K-12 Mental Health,2022,actual,3506581
+2026,3HQ0,200500,Governor's Emergency Education Relief - K-12 Mental Health,2023,actual,2428975
+2026,3HQ0,200500,Governor's Emergency Education Relief - K-12 Mental Health,2024,actual,0
+2026,3HQ0,200500,Governor's Emergency Education Relief - K-12 Mental Health,2025,actual,0
+2026,3HQ0,200500,Governor's Emergency Education Relief - K-12 Mental Health,2026,actual,0
+2026,3HQ0,200500,Governor's Emergency Education Relief - K-12 Mental Health,2027,adjusted,0
+2026,3HQ0,200627,Governor Emergency Education Relief - EDU,2022,actual,24848541
+2026,3HQ0,200627,Governor Emergency Education Relief - EDU,2023,actual,37684428
+2026,3HQ0,200627,Governor Emergency Education Relief - EDU,2024,actual,9732670
+2026,3HQ0,200627,Governor Emergency Education Relief - EDU,2025,actual,45463
+2026,3HQ0,200627,Governor Emergency Education Relief - EDU,2026,actual,0
+2026,3HQ0,200627,Governor Emergency Education Relief - EDU,2027,adjusted,0
+2026,3HQ0,200651,Emergency Assistance to Non-Public Schools,2022,actual,55331436
+2026,3HQ0,200651,Emergency Assistance to Non-Public Schools,2023,actual,95051480
+2026,3HQ0,200651,Emergency Assistance to Non-Public Schools,2024,actual,86446473
+2026,3HQ0,200651,Emergency Assistance to Non-Public Schools,2025,actual,48578449
+2026,3HQ0,200651,Emergency Assistance to Non-Public Schools,2026,actual,11997022
+2026,3HQ0,200651,Emergency Assistance to Non-Public Schools,2027,adjusted,0
+2026,3HS0,200640,Federal Coronavirus School Relief,2022,actual,1689636603
+2026,3HS0,200640,Federal Coronavirus School Relief,2023,actual,2120146035
+2026,3HS0,200640,Federal Coronavirus School Relief,2024,actual,1933522641
+2026,3HS0,200640,Federal Coronavirus School Relief,2025,actual,597591635
+2026,3HS0,200640,Federal Coronavirus School Relief,2026,actual,26431877
+2026,3HS0,200640,Federal Coronavirus School Relief,2027,adjusted,0
+2026,3HZ0,200641,ARP - Homeless Children and Youth,2022,actual,2902005
+2026,3HZ0,200641,ARP - Homeless Children and Youth,2023,actual,7575971
+2026,3HZ0,200641,ARP - Homeless Children and Youth,2024,actual,10561606
+2026,3HZ0,200641,ARP - Homeless Children and Youth,2025,actual,6038013
+2026,3HZ0,200641,ARP - Homeless Children and Youth,2026,actual,103746
+2026,3HZ0,200641,ARP - Homeless Children and Youth,2027,adjusted,0
+2026,3IA0,200657,ARP - Students with Disabilities,2022,actual,25541662
+2026,3IA0,200657,ARP - Students with Disabilities,2023,actual,40128033
+2026,3IA0,200657,ARP - Students with Disabilities,2024,actual,26732139
+2026,3IA0,200657,ARP - Students with Disabilities,2025,actual,0
+2026,3IA0,200657,ARP - Students with Disabilities,2026,actual,0
+2026,3IA0,200657,ARP - Students with Disabilities,2027,adjusted,0
+2026,3L60,200617,Federal School Lunch,2022,actual,851888218
+2026,3L60,200617,Federal School Lunch,2023,actual,485357995
+2026,3L60,200617,Federal School Lunch,2024,actual,494956258
+2026,3L60,200617,Federal School Lunch,2025,actual,488518083
+2026,3L60,200617,Federal School Lunch,2026,actual,527959873
+2026,3L60,200617,Federal School Lunch,2027,adjusted,595000000
+2026,3L70,200618,Federal School Breakfast,2022,actual,238343100
+2026,3L70,200618,Federal School Breakfast,2023,actual,147046450
+2026,3L70,200618,Federal School Breakfast,2024,actual,161079077
+2026,3L70,200618,Federal School Breakfast,2025,actual,172557447
+2026,3L70,200618,Federal School Breakfast,2026,actual,188177854
+2026,3L70,200618,Federal School Breakfast,2027,adjusted,205000000
+2026,3L80,200619,Child/Adult Food Programs,2022,actual,94379225
+2026,3L80,200619,Child/Adult Food Programs,2023,actual,96075732
+2026,3L80,200619,Child/Adult Food Programs,2024,actual,101414122
+2026,3L80,200619,Child/Adult Food Programs,2025,actual,108162401
+2026,3L80,200619,Child/Adult Food Programs,2026,actual,99828710
+2026,3L80,200619,Child/Adult Food Programs,2027,adjusted,118000000
+2026,3L90,200621,Career-Technical Education Basic Grant,2022,actual,45810520
+2026,3L90,200621,Career-Technical Education Basic Grant,2023,actual,53678711
+2026,3L90,200621,Career-Technical Education Basic Grant,2024,actual,51704716
+2026,3L90,200621,Career-Technical Education Basic Grant,2025,actual,54581741
+2026,3L90,200621,Career-Technical Education Basic Grant,2026,actual,50659091
+2026,3L90,200621,Career-Technical Education Basic Grant,2027,adjusted,58947200
+2026,3M00,200623,ESEA Title 1A,2022,actual,599829209
+2026,3M00,200623,ESEA Title 1A,2023,actual,597514822
+2026,3M00,200623,ESEA Title 1A,2024,actual,651599268
+2026,3M00,200623,ESEA Title 1A,2025,actual,658668642
+2026,3M00,200623,ESEA Title 1A,2026,actual,661127353
+2026,3M00,200623,ESEA Title 1A,2027,adjusted,698072200
+2026,3M20,200680,Individuals with Disabilities Education Act,2022,actual,469724756
+2026,3M20,200680,Individuals with Disabilities Education Act,2023,actual,479614310
+2026,3M20,200680,Individuals with Disabilities Education Act,2024,actual,513691047
+2026,3M20,200680,Individuals with Disabilities Education Act,2025,actual,526177194
+2026,3M20,200680,Individuals with Disabilities Education Act,2026,actual,538394523
+2026,3M20,200680,Individuals with Disabilities Education Act,2027,adjusted,541008000
+2026,3T40,200613,Public Charter Schools,2022,actual,3198552
+2026,3T40,200613,Public Charter Schools,2023,actual,2164190
+2026,3T40,200613,Public Charter Schools,2024,actual,947845
+2026,3T40,200613,Public Charter Schools,2025,actual,65923
+2026,3T40,200613,Public Charter Schools,2026,actual,138444
+2026,3T40,200613,Public Charter Schools,2027,adjusted,24385000
+2026,3Y20,200688,21st Century Community Learning Centers,2022,actual,42671033
+2026,3Y20,200688,21st Century Community Learning Centers,2023,actual,40453952
+2026,3Y20,200688,21st Century Community Learning Centers,2024,actual,45837209
+2026,3Y20,200688,21st Century Community Learning Centers,2025,actual,56058910
+2026,3Y20,200688,21st Century Community Learning Centers,2026,actual,43613901
+2026,3Y20,200688,21st Century Community Learning Centers,2027,adjusted,48898800
+2026,3Y60,200635,Improving Teacher Quality,2022,actual,69409136
+2026,3Y60,200635,Improving Teacher Quality,2023,actual,72735501
+2026,3Y60,200635,Improving Teacher Quality,2024,actual,75520780
+2026,3Y60,200635,Improving Teacher Quality,2025,actual,80238769
+2026,3Y60,200635,Improving Teacher Quality,2026,actual,81860493
+2026,3Y60,200635,Improving Teacher Quality,2027,adjusted,78701058
+2026,3Y70,200689,English Language Acquisition,2022,actual,10290426
+2026,3Y70,200689,English Language Acquisition,2023,actual,11511198
+2026,3Y70,200689,English Language Acquisition,2024,actual,12885282
+2026,3Y70,200689,English Language Acquisition,2025,actual,13769725
+2026,3Y70,200689,English Language Acquisition,2026,actual,13031505
+2026,3Y70,200689,English Language Acquisition,2027,adjusted,14277120
+2026,3Y80,200639,Rural and Low Income Technical Assistance,2022,actual,2373297
+2026,3Y80,200639,Rural and Low Income Technical Assistance,2023,actual,2520712
+2026,3Y80,200639,Rural and Low Income Technical Assistance,2024,actual,2221616
+2026,3Y80,200639,Rural and Low Income Technical Assistance,2025,actual,3596957
+2026,3Y80,200639,Rural and Low Income Technical Assistance,2026,actual,3005520
+2026,3Y80,200639,Rural and Low Income Technical Assistance,2027,adjusted,3300000
+2026,3Z20,200690,State Assessments,2022,actual,6095552
+2026,3Z20,200690,State Assessments,2023,actual,9631177
+2026,3Z20,200690,State Assessments,2024,actual,16296641
+2026,3Z20,200690,State Assessments,2025,actual,12825759
+2026,3Z20,200690,State Assessments,2026,actual,11493214
+2026,3Z20,200690,State Assessments,2027,adjusted,11500000
+2026,3Z30,200645,Consolidated Federal Grant Administration,2022,actual,12950972
+2026,3Z30,200645,Consolidated Federal Grant Administration,2023,actual,18013964
+2026,3Z30,200645,Consolidated Federal Grant Administration,2024,actual,24826624
+2026,3Z30,200645,Consolidated Federal Grant Administration,2025,actual,12496100
+2026,3Z30,200645,Consolidated Federal Grant Administration,2026,actual,13304238
+2026,3Z30,200645,Consolidated Federal Grant Administration,2027,adjusted,15000000

@@ -7,7 +7,7 @@
 //!
 //! | Channel | Held as | Years |
 //! |---|---|---|
-//! | Emergency Assistance to Non-Public Schools | fund `3HQ0`, ALI `200651` in the catalog | FY2022-FY2025 |
+//! | Emergency Assistance to Non-Public Schools | fund `3HQ0`, ALI `200651` in the catalog | FY2022-FY2026 |
 //! | IDEA Part B proportionate share | the department's final allocations | FY2021-FY2024 |
 //!
 //! # One ALI, three programs
@@ -23,8 +23,9 @@
 //!
 //! Every edition records EANS's enacted appropriation as **$0**. The money came from the federal
 //! grant and the Controlling Board raised the line mid-biennium, so the only appropriation figures
-//! are `adjusted` ones, and the catalog carries two of them: FY2023 and FY2025. [`eans_adjusted`]
-//! returns those. It does not fill in FY2022 or FY2024, which no held edition states.
+//! are `adjusted` ones, and the catalog carries three of them: FY2023, FY2025, and FY2027 at $0.
+//! [`eans_adjusted`] returns those. It does not fill in FY2022, FY2024 or FY2026, which no held
+//! edition states as adjusted.
 //!
 //! # The proportionate share is a set-aside, not a transfer
 //!
@@ -62,7 +63,8 @@ pub fn eans_claims() -> Vec<Claim> {
 /// The years EANS spent money, latest vintage per year, restated into `base` dollars.
 ///
 /// A year is included where its latest edition records an `actual` above zero. Over this fixture
-/// that is FY2022 to FY2025, all four answered by the 2025 edition.
+/// that is FY2022 to FY2026, all five answered by the 2026 edition. FY2027 is not among them: that
+/// edition carries it as an adjusted appropriation of $0, not as an actual.
 #[must_use]
 pub fn eans(base: FiscalYear) -> Vec<Year> {
     nonpublic_support::series_in(EANS_FUND, EANS_ALI, base)

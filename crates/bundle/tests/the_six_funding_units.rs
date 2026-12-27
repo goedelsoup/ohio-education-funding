@@ -246,7 +246,7 @@ fn the_block_survives_into_the_document() {
 #[test]
 fn the_federal_layer_is_beside_category_three_and_never_in_its_total() {
     /*
-     * EANS at its last year, FY2025, and the IDEA proportionate share at the allocation panel's
+     * EANS at its last year, FY2026, and the IDEA proportionate share at the allocation panel's
      * last, FY2024. Neither is Category 3's year, so each names its own series, and the total
      * still sums the three state lines and nothing else.
      */
@@ -264,11 +264,11 @@ fn the_federal_layer_is_beside_category_three_and_never_in_its_total() {
     assert_eq!(
         federal,
         [
-            ("eans", 2025, "actual", true),
+            ("eans", 2026, "actual", true),
             ("idea-proportionate-share", 2024, "allocation", false),
         ]
     );
-    assert!((support.federal[0].amount - 48_578_449.0).abs() < CENT);
+    assert!((support.federal[0].amount - 11_997_022.0).abs() < CENT);
     assert!((support.federal[1].amount - 16_433_446.71).abs() < CENT);
 
     let lines: f64 = support.lines.iter().map(|l| l.amount).sum();
