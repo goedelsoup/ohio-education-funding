@@ -24,7 +24,7 @@ appropriation by a membership, the other repays what a school can show it spent.
 
 [Emergency Assistance to Non-Public Schools](emergency-assistance-to-nonpublic-schools.yml) is
 the federal money beside that pair: a pandemic grant that bought services for the same schools
-through public agencies from FY2022 to FY2025. It is the only program here paid from a federal
+through public agencies from FY2022 to FY2026. It is the only program here paid from a federal
 fund, and it is measured against the state lines and never added to them.
 
 The [scholarship donation credit](scholarship-donation-credit.yml) is the one program here the
