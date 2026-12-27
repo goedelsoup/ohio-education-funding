@@ -47,7 +47,7 @@ A profile is a directory here holding two files. `kuten.yml` is the declaration 
 reads; `KUTEN.md` is the document a person reads, and it opens with the binding rule.
 
 The **Read by** column names which surface reports a populated slot, in two tokens: `check` is
-`yidam kuten check`, and `block` is the `AGENTS.md` declaration `yidam kuten` regenerates.
+`yidam kuten check`, and `block` is the `AGENTS.md` declaration `yidam kuten` renders.
 `none` means no tool reads it — the slot is a proposal a person weighs, and saying so is the
 point. The column is guarded in both directions: a slot that claims a reader must actually
 change that surface, and a slot that claims `none` must actually change neither. That is the
@@ -61,7 +61,7 @@ mechanical form of the failure this layer keeps finding in itself — a surface 
 | `dialogue` | What the bootstrap asks | `none` |
 | `skills` | What the practice routes through | `none` |
 | `clocks` | Proposed `[due]` intervals — a proposal the corpus's own config holds or declines | `none` |
-| `thresholds` | The `[lint]`/`[propose]` values — `escalate_after`, `withdraw_uncited_after`. Named, and proposed by no kuten: one decides when a finding fails the build, the other licenses a drafted deletion, and a kuten reaches neither act | `none` |
+| `thresholds` | The `[lint]`/`[propose]` values — `escalate_after`, `withdraw_uncited_after`, `revise_class_after`, `open_gap_after`. Named, and proposed by no kuten: the first decides when a finding fails the build, the others license a draft, and a kuten reaches none of these acts | `none` |
 | `policy` | ~~Proposed severity overrides~~ — **refused when populated (#1305)**: nothing would apply one. Named, and empty, so that every vendored revision still parses | `none` |
 | `object` | The artifact outside the corpus, and the direction of the arrow between them | `block` |
 | `rubric` | The criteria a contribution is scored by | `block` |
@@ -81,6 +81,14 @@ Every band in a profile was measured over eighteen corpora before it was written
 because it is written down — the failure this layer exists to name. The slot says which
 criteria a contribution is read against; `yidam score <range>` says what each one computes and
 reports a row each, with no overall number and no verdict.
+
+**There is one profile, and that is a measurement.** An engineering profile was measured for in
+2026-11 (#1507). The share of build verbs ran from 3% to 26% across the corpora with no gap, and
+about 95% of phases were Investigation in every corpus, so no band separated a second practice.
+The divergence that prompted it came from the reading: `yidam kuten check` counted commits that
+touch only `[object] paths`. It now reads the corpus register, as `lint --commits` does, and
+prints the unscoped shares beside the verdict
+([RFC-0062](https://github.com/goedelsoup/yidam/blob/main/docs/rfcs/0062-kuten-reads-the-corpus-register.md)).
 
 ## The kinds of question pressure
 

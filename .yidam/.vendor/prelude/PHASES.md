@@ -66,7 +66,7 @@ declared type was checked against. It lands at `.yidam/phases/<name>.yml`, on th
 branch, so a phase somebody else opened is as legible from a fresh clone as one you opened
 yourself.
 
-`run` invokes the capability manifest's plan, recording the plan before the first step and each
+`run` invokes the manifest's runnable steps, recording the plan before the first step and each
 step as it completes. A step already recorded is not re-invoked, so a run killed partway
 completes rather than restarts — and until every step is recorded, `yidam phases` reads the
 phase as **interrupted** rather than active. That is the state nothing could say before: a
@@ -111,9 +111,9 @@ and the table saying how many rows are an inference.
   `yidam phase settle` drafts that subject and prints those three lines — four, when it
   refreshed a REGEN block: the `regen:` commit goes first, on the phase branch, because a
   `--no-ff` merge refuses a dirty index. A person decides a phase is finished, then runs
-  them or has `--merge` write them under the `yidam phase` author. So the merge introduces
-  nothing, as [Article V](CONSTITUTION.md) asks, it takes a ready `phase/*` ref only, onto a
-  baseline the phase descends from, from a checkout that is the commit.
+  them or has `--merge` write one merge, blocks included, under the `yidam phase` author.
+  So the merge introduces nothing, as [Article V](CONSTITUTION.md) asks, it takes a ready
+  `phase/*` ref only, onto a baseline the phase descends from, from a checkout that is the commit.
 
   **If you settle through a pull request, check which merge button your repository uses.**
   *Rebase and merge* and *Squash and merge* both write a single-parent commit onto the baseline

@@ -51,6 +51,11 @@ Corpus nodes represent derived knowledge; catalog nodes represent its provenance
 from a corpus node to a catalog node reads as "this concept draws on this source." Catalog
 nodes do not contain derived knowledge — only enough to locate and characterize the source.
 
+**A label tells a node from its siblings.** `label-shared` warns on two instances of one class,
+or two classes, whose labels match once case and prose punctuation are folded. Signs, digits,
+decimal points and a leading `?` are kept. A pair is not reported once either links the other,
+by a `links:` entry or, between classes, an `edges:` target. [why](GRAPH.evidence.md#label-shared)
+
 ### An open question is marked in its label
 
 **A node whose `label` begins with `?` is a question the corpus has not closed:**
@@ -75,6 +80,11 @@ this sentence is unsettled — and it says nothing about what the node is. The t
 is unsettled; the `?` says the node **is** the question.
 [why](GRAPH.evidence.md#question-node-versus-open-claim)
 
+**An open claim the record cannot answer says why.** Write
+`[open — unanswerable: superseded]`, with one of three reasons: `not in the public record`,
+`out of scope` or `superseded`. The claim stays open and listed. The questions clock stops
+counting a node once every open claim on it is marked.
+
 ## Edges
 
 An edge is a `links:` entry: a `target:` relative to the node's file, and a
@@ -94,11 +104,24 @@ against it:
 | `undeclared-property` | a property the class never declared | yes |
 | `property-type` | a value contradicting the declared `type` | yes |
 | `unlicensed-edge` | a relationship the class does not declare | only under `edge_policy: exhaustive` |
+| `edge-key-undeclared` | an edge key beyond `target`, `relationship`, `note`, `claim_tag` and `source` that no class declares under `qualifiers:` | no |
 | `edge-target-class` | an edge resolving to a node of the wrong class | yes |
 | `interval-overlap` | more instances holding one target at once than it seats, or an end before its start | only where the class declares `interval:` |
 | `interval-gap` | a span inside a finished line of holders that fewer hold than it seats | no, and only on a target marking its line finished |
 | `missing-property` | a declared property the instance omits | only where the class says `required: true` |
 | `claim-property-undeclared` | a value spelling a standing in a property the class did not declare `type: claim` | no |
+| `property-type-unknown` | a declared `type` no check reads, so its values pass unchecked | no |
+| `metric-declaration-invalid` | a `metrics:` entry nobody could compute | yes |
+| `alias-declaration-invalid` | an `aliases:` entry that is unreadable or repeats a name, or an `alias_properties:` entry naming no property of names | only on a class |
+| `alias-collides` | an alias already naming another instance of the class, or another class | only on a class |
+| `metric-sums-a-ratio` | a `sum` metric over a property whose `unit` is a percentage or ratio | no |
+| `edge-cardinality-invalid` | an edge `cardinality:` outside the four, or entries of one relationship and direction disagreeing | yes |
+| `edge-target-not-a-string` | an edge `target:` that is a number, a boolean, a list or a mapping, which names no class | yes |
+| `edge-cardinality-exceeded` | an instance reaching multiple nodes through a `one` or `zero-or-one` edge | yes |
+| `edge-cardinality-unmet` | an instance reaching no node through a `one` or `one-or-more` edge | no |
+| `edge-qualifier-invalid` | an edge `qualifiers:` entry that is not a `name` and a closed list of string `values`, or two ends listing different values | yes |
+| `edge-qualifier-value` | a link's qualifier holding a value outside its declared `values` | yes |
+| `edge-cycle` | nodes reaching one another through an edge declared `acyclic: true` | yes |
 
 A standing in an undeclared property is counted by nothing. `claim-property-undeclared` never
 gates, because the repair is sometimes to rename the property rather than declare it.
@@ -145,6 +168,11 @@ said nothing about properties and none are checked; a class with no `edges:` has
 about edges and none are licensed. The same rule decides which classes are source classes for
 `orphan-in`. [why](GRAPH.evidence.md#silence-is-not-a-contract)
 
+**Two classes of one shape cannot be told apart by their instances.** `class-shape-shared`
+warns on each when both declare the same properties, by name and `type`, and the same edges, by
+relationship, target and direction, a self-edge counting as self. A class with no `properties:`
+is not compared. Declaring what differs clears it. [why](GRAPH.evidence.md#class-shape-shared)
+
 ### Which classes are source classes, and which end declares it
 
 A **source class** is one the ontology says nothing points at. Its instances have no inbound
@@ -177,6 +205,11 @@ Two cases the derivation deliberately leaves alone:
 the author. Its instances link only to their class by design. `only-instance-of` warns on any other node whose
 only link is to its class, and names the relationships its class says it authors.
 [why](GRAPH.evidence.md#sink-classes)
+
+A node may leave one of those relationships unwritten on purpose. It lists it under
+`withholds:`, each entry a `relationship:` and a `span:` quoting the sentence of its own prose
+that says why the edge would be false. The check stops naming it. A span the prose does not
+hold withholds nothing. [why](GRAPH.evidence.md#withheld-edges)
 
 **A non-empty `edges:` is not a contract either.** Naming the relationships a class enters
 into says *these exist*; on its own it never said *and no others may*. `edge_policy:` is what
@@ -255,7 +288,8 @@ corpus, and one must not arrive as a side effect of the other.
 `edge-standing-unheld` reads an edge's standing against the ones its **own endpoints** declare.
 A node's standing here is a top-level property its class declared `type: claim` — the node's
 own grade, not the weakest marker in its prose. A node that declares no such property has no standing and
-is compared to nothing. The end an edge is measured against is the **weaker** of the two that
+is compared to nothing. **Neither is a node whose label begins with `?`**: a question's grade says
+whether it is answered, not what an edge into it rests on. The end an edge is measured against is the **weaker** of the two that
 declare one, and the edge's own standing is the **strongest** it spells. It never gates.
 [why](GRAPH.evidence.md#edge-standing-unheld)
 
@@ -309,7 +343,7 @@ property, because a property belongs to the class that declared it.
 `method` and `identifier` are both strings. A `type: prose` would also change the compiled
 class schema, which three SDKs are held to.
 
-**Flagging one changes what reports measure, so re-run `yidam index-build`.** `node-too-long`
+**Flagging one changes what reports measure, so re-run `yidam index build`.** `node-too-long`
 counts those lines, `missing-description` stops reporting a node whose whole substance is a
 transcription in a property, and `yidam embed` composes it.
 [why](GRAPH.evidence.md#prose-in-a-property)
@@ -336,8 +370,11 @@ a query**, and `prose: true` is the wrong way to reach them.
 runs one way only: a retrievable identifier is not thereby prose.
 
 **`embed` is the only reader.** Flagging a property changes what is retrievable and changes no
-report — so **re-run `yidam index-build`**. **Absent means false**, so a class that flags
+report — so **re-run `yidam index build`**. **Absent means false**, so a class that flags
 nothing emits byte-identical embeddings to a corpus written before the field existed.
+
+**A node's other names are embedded after its label**, as `(also <names>)`: its `aliases:` and
+its class's `alias_properties:` values. A node declaring none embeds what it did before.
 
 **`description` is always in the set**, including for a class that declares `prose:` and omits
 it. Silence is not a contract, here as everywhere: naming `findings` says findings is prose, and
@@ -350,6 +387,7 @@ existed — nothing changes for them.
 | Reads the declared set | What changes |
 |---|---|
 | `node-too-long` | counts every declared prose field; the finding says `lines of prose`, not of `description` |
+| `node-too-many-passages` | measures the text `yidam embed` composes, so a flagged field adds to a node's passage count |
 | `missing-description` | reports a node with prose in **no** declared field. A node carrying a `summary` and no `description` has said something |
 | `yidam embed` | embeds all the prose. A node whose substance is in `summary` was retrievable by its title and by nothing it says |
 
@@ -451,8 +489,22 @@ refuses:
 prose no longer holds. An argument citing that paragraph must answer the refusal
 ([`agent-conduct.md`](guidelines/agent-conduct.md#when-claims-leave-the-repository)).
 
-**Neither field is prose.** A span found only in `refuses:` is the node's declaration, not its
-words.
+**A paragraph ruled not to refuse says so under `not_refusals:`:**
+
+```yaml
+not_refusals:
+  - span: The publisher does not label the motions; the Journal does.
+```
+
+**A ruling is per paragraph.** `refusal-span-drift` fails a span on either list that crosses a
+blank line, and a paragraph holding a span from each.
+
+**Opt in to be asked.** With `refusals: propose: true` in `universal.yml`, `refusal-undeclared`
+names, at Info, each paragraph that reads like a refusal and that neither list rules on.
+[why](GRAPH.evidence.md#refusal-undeclared)
+
+**Neither list is prose.** A span found only in `refuses:` or `not_refusals:` is the node's
+declaration, not its words.
 
 ### Published, not only enforced
 
@@ -471,6 +523,16 @@ edge is licensed depends on where its target resolves and no schema can see that
 
 ### Changing a class
 
+Revisit a class when several instances author the same undeclared relationship, when its
+description lists a set `values:` does not, or when the `ontology` clock is due. A coinage is
+no reason by itself.
+
+Read `yidam fit` first: it lists, per class, what the instances author and the class does not
+declare, and what the class declares and no instance uses. Where the corpus sets
+`[propose] revise_class_after`, `yidam propose` drafts the missing declarations and a person
+takes or declines each. A decline goes in a decision record under `declines:`, and is not
+drafted again. Declare a relationship before migrating it.
+
 `yidam migrate` does both halves of a class change as one event:
 
 | Command | What it touches |
@@ -480,6 +542,10 @@ edge is licensed depends on where its target resolves and no schema can see that
 | `migrate retype <class> <prop> <type>` | the declaration, plus any instance value it can requote — and **refuses** the rest |
 | `migrate value <class> <prop> <from> <to>` | one item of the declaration's `values:` list, and the value on every instance holding it |
 | `migrate edge <class> <rel> <target>` | the declaration at both ends, plus a report of the instances now in violation |
+| `migrate promote <class> <prop> <new>` | each entry of a list property becomes a `<new>` node linked to its owner, and the list goes |
+| `migrate move-property <class> <prop> <to>`, `migrate move-edge <class> <rel> <to>` | the declaration moves to `<to>`, and each value or link to the `<to>` instance its owner is linked with |
+| `migrate remove-property <class> <prop>`, `migrate remove-edge <class> <rel>` | the declaration, and every value or link under it, each kept in the migration record |
+| `migrate split <class> <new> <instance>…`, `migrate merge <class> <into>`, `migrate retire <class>…` | the class file, the instances that change class, every link to them, and every edge declared at the class |
 
 `--dry-run` prints the plan and writes nothing.
 
@@ -495,7 +561,7 @@ it does not repoint them. [why](GRAPH.evidence.md#changing-a-class)
 Each applied migration writes a record to `.yidam/migrations/` naming the operation, the files
 it rewrote, and any violations it left behind. That is the *mechanical* half of the event. The
 **argument** — why the class was wrong — belongs in `.yidam/decisions/`, and the two are meant
-to be read together.
+to be read together. `--decision <id>` names it; otherwise one is drafted, its rationale `[open]`.
 
 ## Residence time
 
@@ -706,20 +772,23 @@ which means one thing only: a transient bootstrap layer consumed at genesis.
 | `vendor` | The prelude re-vendored |
 | `consume` | A transient bootstrap layer consumed |
 
-### A tool may write three of these verbs
+### A tool may write four of these verbs
 
-`yidam propose` drafts `open`, `withdraw` and `close` commits onto a `propose/<head>` branch,
-and nothing else in this list. What licenses it is `transport`'s licence: **carriage is not
+`yidam propose` drafts `open`, `withdraw`, `close` and `revise` commits onto a `propose/<head>`
+branch, and nothing else in this list. Its `revise` adds a declaration to a class and never
+touches a node. What licenses it is `transport`'s licence: **carriage is not
 synthesis.** Each asserts only what was already asserted.
 
 What it may never do follows from the same rule: **no `establish`** (authoring a node), **no
-`revise`** (retagging a claim, or splitting one node into two), **no `synthesize`**, **no
-`resolve`**. Drawing an edge asserts a relationship; retagging asserts a standing; splitting
+`revise` of a node** (retagging a claim, or splitting one into two), **no `synthesize`**, **no
+`resolve`**. Linking two nodes asserts a relationship; retagging asserts a standing; splitting
 asserts two nodes and a partition of claims. None of those is in any finding.
 
-**Nothing merges itself.** The branch is reviewed as commits and rejected by deleting it. See
+**Nothing merges itself.** `yidam propose list` shows every open draft, and `yidam propose accept`
+takes the ones a person names. Deleting the branch rejects the rest, but the next `HEAD` drafts
+them again unless a decision record names them under `declines:`. See
 [RFC-0020](https://github.com/goedelsoup/yidam/blob/main/docs/rfcs/0020-proposal-surface.md)
-for the argument. [why](GRAPH.evidence.md#a-tool-writes-three-verbs)
+for the argument. [why](GRAPH.evidence.md#a-tool-writes-four-verbs)
 
 **Why closed.** A verb outside this list is not a richer description, it is an unclassifiable
 one. [why](GRAPH.evidence.md#why-the-vocabulary-is-closed)

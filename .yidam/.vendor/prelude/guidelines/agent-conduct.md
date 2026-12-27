@@ -61,10 +61,10 @@ readers and agents can assess the node's reliability without reading sources:
 - **Write the tag exactly, and put anything else beside it.** `[verified — Pearl 2009]` is not
   a tag. Write `[verified]` and then the citation. `yidam lint` reports the near miss as
   `claim-tag-malformed`. [why](agent-conduct.evidence.md#claim-tag-malformed)
-- **A `[verified]` claim in a node that links no catalog entry is reported**, as
-  `verified-unsourced`. The fix is a citation or a demotion, and which it is belongs to you:
-  nothing proposes a promotion. A `cites:` into a dependency does not discharge it, because a
-  foreign tag is the producer's and does not transfer.
+- **A `[verified]` claim in a node that links no catalog entry and names no decision record
+  is reported**, as `verified-unsourced`. The fix is a citation or a demotion, and which it is
+  belongs to you: nothing proposes a promotion. A `cites:` into a dependency does not discharge
+  it, because a foreign tag is the producer's and does not transfer.
   [why](agent-conduct.evidence.md#verified-unsourced)
 - **To name a tag rather than make one, say that you are naming it.** The signal is **grammar,
   not typography** — a tag is read as named on four shapes and no others:
@@ -133,7 +133,7 @@ Four checks read them, and all four are named in `GRAPH.md`:
 - `edge-standing-unheld` reports an edge asserting a standing stronger than one its own
   endpoints declare. A node's standing there is the declared claim-typed field below, not the
   weakest marker in its prose; a node that declares no claim-typed field has no standing and is
-  compared to nothing. The check is one-directional, so an `open` edge between two `verified`
+  compared to nothing, and so is a question whose label begins with `?`. The check is one-directional, so an `open` edge between two `verified`
   nodes is not a defect. Prefer the demotion to the promotion.
   [why](agent-conduct.evidence.md#edge-standing-unheld)
 - `edge-source-unresolved` reports an edge whose `source:` names nothing this repository holds,
@@ -256,6 +256,9 @@ answers:
     answer: This memo claims the schedule, not the avulsion.
 ```
 
+**Declare a refusal when you write it,** not when an argument first cites it. A paragraph you
+rule declines nothing goes under `not_refusals:`, so it is not proposed again.
+
 **`yidam derive check` holds every artifact under `[derive] paths` to all three rules.** Only a
 declared refusal gates; one left undeclared is proposed, and a person decides.
 [why](agent-conduct.evidence.md#outbound-claims)
@@ -360,6 +363,26 @@ a disagreement may be that they conceded. [why](agent-conduct.evidence.md#cannot
 **Nothing marks a citation as a contradiction**, and a reader cannot tell one from the other by
 looking at the block. That is deliberate for now rather than overlooked.
 [why](agent-conduct.evidence.md#contradiction-unmarked)
+
+## When you have a question for a corpus you depend on
+
+**You still do not write to it.** The question lives on this side, in
+`.yidam/asks/<package>/`, one markdown file each, named for the dependency as
+`.yidam/tonpa.toml` names it:
+
+```markdown
+---
+pin: 8d35441              # the far side's commit you read when you asked
+node: concept/base-flow   # optional; most questions are to the corpus as a whole
+status: open              # open | answered (+ answered_at) | superseded (+ superseded_by) | dropped
+---
+# Does base flow include bank storage?
+```
+
+**`pin` is the load-bearing field.** Once the far side moves past it, the question may be answered,
+and the `asks` clock in `yidam due` says so. Discharge it by reading the far side at the new pin,
+then marking the ask `answered` or moving its `pin:`. **Never move the pin without reading**: that
+silences the clock and answers nothing. [why](agent-conduct.evidence.md#asks)
 
 ## The safeguards were built against carelessness, not against interest
 
