@@ -1,7 +1,3 @@
----
-used-by:
-  - ../corpus/metric/performance-index.yml
----
 # Ohio School Report Cards — District Details
 
 **Source.** Ohio Department of Education and Workforce, Ohio School Report Cards, file

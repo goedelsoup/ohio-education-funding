@@ -14,6 +14,8 @@
  * that it checks links this repository generates, which is exactly the set that can regress here.
  */
 
+import { readFileSync } from "node:fs";
+
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { expect, test } from "vitest";
 
@@ -320,26 +322,21 @@ test("citations are counted from both the forms the corpus writes them in", () =
   expect(uncited.length).toBeLessThanOrEqual(2);
 });
 
-test("a source page's cited-by list is the entry's own used-by", () => {
-  // Two derivations of one fact: the page scrapes citations off the corpus edges, and the entry's
-  // `used-by` frontmatter is written by `yidam catalog-reconcile` from yidam's reading of the same
-  // corpus. Beside them used to sit a hand-kept `## Used by` list, wrong or absent on 46 of 58
-  // entries (#497). If the two generated ones disagree, one reader has missed a citation form.
-  const id = (path: string) => path.replace(/^\.\.\/corpus\//, "").replace(/\.yml$/, "");
-  const disagree: string[] = [];
-  let declared = 0;
-  for (const source of corpus.sources) {
-    if (source.usedBy === null) continue;
-    declared += 1;
-    const listed = [...new Set(source.usedBy.map(id))].sort();
-    const cited = [...new Set(source.citedBy.map((c) => c.id))].sort();
-    if (listed.join() !== cited.join()) {
-      disagree.push(`${source.slug}: used-by ${listed.join(", ")} ≠ cited by ${cited.join(", ")}`);
-    }
-  }
-  expect(disagree).toEqual([]);
-  // Every entry declares the list, so this cannot pass by reading none.
-  expect(declared).toBe(corpus.sources.length);
+test("a source page's cited-by count is the catalog index's own", () => {
+  // Two derivations of one fact: the page scrapes citations off the corpus here, and the "Cited by"
+  // column in `.yidam/catalog/README.md` is counted by `edfund-connect index`, in Rust, from the
+  // same corpus. If the two disagree, one reader has missed a citation form. Each entry used to
+  // store its own list as `used-by` as well, wrong or absent on 46 of 58 when it was hand-kept
+  // (#497); nothing stores one now.
+  const readme = readFileSync(
+    new URL("../../../.yidam/catalog/README.md", import.meta.url),
+    "utf8",
+  );
+  const rows = [...readme.matchAll(/^\| \[`([^`]+)`\]\(\1\.md\) \|.*\| (\d+) \|$/gm)];
+  const indexed = Object.fromEntries(rows.map(([, slug, count]) => [slug, Number(count)]));
+  const scraped = Object.fromEntries(corpus.sources.map((s) => [s.slug, s.citedBy.length]));
+  // Whole-object, so an entry missing from either side fails as well as a count that differs.
+  expect(indexed).toEqual(scraped);
 });
 
 test("every source page is reachable and every citation resolves", () => {

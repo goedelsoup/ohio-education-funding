@@ -87,9 +87,9 @@ ttl_days = 730
 # own clock is the honest one; a branch left open is a fact about elapsed time,
 # and a phase does not become abandoned because somebody committed elsewhere.
 #
-# `index_after` is omitted rather than set. There is no vector index, and the
-# released binary cannot build one — `index-build` needs the `index` feature,
-# which pulls fastembed and lancedb and wants protoc. An interval on a clock
+# `index_after` is omitted rather than set. There is no vector index: the
+# released binary could not build one when this was decided, and has carried the
+# `index` feature since, but nobody has decided to have one. An interval on a clock
 # measuring an artifact this repository has decided not to have would report a
 # debt nobody intends to pay.
 

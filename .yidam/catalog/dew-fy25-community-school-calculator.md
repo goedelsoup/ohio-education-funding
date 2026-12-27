@@ -1,7 +1,3 @@
----
-used-by:
-  - ../corpus/formula-component/fsfp-community-school-equity-supplement.yml
----
 # FY25 Community/STEM School State Foundation Funding Simulator
 
 **Source.** Ohio Department of Education and Workforce, Office of Budget and School Funding.

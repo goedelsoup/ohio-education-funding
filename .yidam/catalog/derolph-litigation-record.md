@@ -1,12 +1,3 @@
----
-used-by:
-  - ../corpus/legislation/hb-94-2001.yml
-  - ../corpus/litigation/cincinnati-v-walter-1979.yml
-  - ../corpus/litigation/derolph-i-1997.yml
-  - ../corpus/litigation/derolph-ii-2000.yml
-  - ../corpus/litigation/derolph-iii-2001.yml
-  - ../corpus/litigation/derolph-iv-2002.yml
----
 # DeRolph Litigation Record
 
 **Source.** Supreme Court of Ohio opinion archive (`supremecourt.ohio.gov/rod/docs`) for the

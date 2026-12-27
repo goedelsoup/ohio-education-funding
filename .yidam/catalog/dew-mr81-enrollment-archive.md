@@ -1,7 +1,3 @@
----
-used-by:
-  - ../corpus/metric/enrolled-adm.yml
----
 # MR-81 free and reduced-price lunch reports, 1998–2025
 
 **Source.** Ohio Department of Education, **Office for Child Nutrition**, "LUNCH MR 81 Report for

@@ -3,7 +3,7 @@
 //!
 //! [`project::ledger::nonpublic_support`] is the state's three Category 3 lines. Two federal
 //! channels serve the same pupils: Emergency Assistance to Non-Public Schools, a pandemic grant
-//! that ran FY2022 to FY2025, and the proportionate share of each district's IDEA Part B grant.
+//! that spent from FY2022 to FY2026, and the proportionate share of each district's IDEA Part B grant.
 //! These tests pin both sizes and keep EANS's catalog reader from picking up the other two
 //! programs that have used its line number.
 
@@ -18,8 +18,8 @@ use project::ledger::nonpublic_support;
 fn the_eans_line_number_has_been_three_programs() {
     /*
      * ALI 200651 is Child Nutrition Services in fund 5B1, Title IID Technology in 3DM0, then EANS
-     * in 3HQ0. A reader keyed on the ALI alone gets ten years of spending from three programs,
-     * FY2002 to FY2025, and only the last four are EANS.
+     * in 3HQ0. A reader keyed on the ALI alone gets eleven years of spending from three programs,
+     * FY2002 to FY2026, and only the last five are EANS.
      */
     let claims = nonpublic_support::claims(EANS_ALI);
     for (fund, title) in ALI_PROGRAMS {
@@ -43,7 +43,7 @@ fn the_eans_line_number_has_been_three_programs() {
     };
     assert_eq!(
         spent(nonpublic_support::series(EANS_ALI, FiscalYear(2025))),
-        [2002, 2003, 2004, 2010, 2011, 2012, 2022, 2023, 2024, 2025],
+        [2002, 2003, 2004, 2010, 2011, 2012, 2022, 2023, 2024, 2025, 2026],
         "the ALI alone"
     );
     assert_eq!(
@@ -52,14 +52,20 @@ fn the_eans_line_number_has_been_three_programs() {
             EANS_ALI,
             FiscalYear(2025)
         )),
-        [2022, 2023, 2024, 2025],
+        [2022, 2023, 2024, 2025, 2026],
         "the ALI in fund 3HQ0"
     );
     assert!(eans_claims().iter().all(|claim| claim.fund == EANS_FUND));
 }
 
 #[test]
-fn eans_spent_285_million_over_four_years() {
+fn eans_spent_297_million_over_five_years() {
+    /*
+     * Four years until the 2026 edition, which closed FY2026 at $11,997,022 where the corpus had
+     * said the grant ended with FY2025. FY2022-FY2025 are restated at the same figures. The same
+     * edition carries FY2027 as an adjusted appropriation of $0, so FY2027 is not an EANS year
+     * here: `eans` keeps actuals only.
+     */
     let years = eans(FiscalYear(2025));
     let nominal: Vec<(u16, f64)> = years
         .iter()
@@ -72,20 +78,22 @@ fn eans_spent_285_million_over_four_years() {
             (2023, 95_051_480.0),
             (2024, 86_446_473.0),
             (2025, 48_578_449.0),
+            (2026, 11_997_022.0),
         ]
     );
     assert!(years
         .iter()
-        .all(|year| year.edition == 2025 && year.kind == "actual"));
-    assert!((eans_total() - 285_407_838.0).abs() < 0.5);
+        .all(|year| year.edition == 2026 && year.kind == "actual"));
+    assert!((eans_total() - 297_404_860.0).abs() < 0.5);
 }
 
 #[test]
 fn eans_was_never_enacted_and_two_years_were_raised_mid_biennium() {
     /*
      * Every enacted appropriation is zero; the only appropriations are the Controlling Board's
-     * adjusted ones, and the catalog states two. FY2023's was $254.8 million against $95.1
-     * million spent.
+     * adjusted ones, and the catalog states three. FY2023's was $254.8 million against $95.1
+     * million spent. The third is the 2026 edition's FY2027, at $0: an adjusted figure that
+     * raised nothing.
      */
     assert!(eans_claims()
         .iter()
@@ -93,15 +101,20 @@ fn eans_was_never_enacted_and_two_years_were_raised_mid_biennium() {
         .all(|claim| claim.amount == Some(0.0)));
     assert_eq!(
         eans_adjusted(),
-        [(2023, 2022, 254_755_326.0), (2025, 2024, 64_585_482.0)]
+        [
+            (2023, 2022, 254_755_326.0),
+            (2025, 2024, 64_585_482.0),
+            (2027, 2026, 0.0)
+        ]
     );
 }
 
 #[test]
-fn eans_was_a_fifth_to_two_fifths_of_category_three_and_never_part_of_it() {
+fn eans_was_a_quarter_of_category_three_and_never_part_of_it() {
     /*
-     * Year by year EANS ran from 20% to 41% of Category 3; over the four years together it was
-     * 30%. Its four-year total is more than Category 3 spent in FY2025, its largest year.
+     * Year by year EANS ran from 20% to 41% of Category 3 through FY2025 and fell to 5% in
+     * FY2026; over the five years together it was 25%. Its five-year total is more than Category
+     * 3 spent in FY2026, its largest year.
      */
     let years = against_category_three();
     let ratios: Vec<(u16, String)> = years
@@ -115,13 +128,14 @@ fn eans_was_a_fifth_to_two_fifths_of_category_three_and_never_part_of_it() {
             (2023, "0.413".to_string()),
             (2024, "0.365".to_string()),
             (2025, "0.200".to_string()),
+            (2026, "0.048".to_string()),
         ]
     );
     let state: f64 = years.iter().map(|year| year.category_three).sum();
-    assert_eq!(format!("{:.3}", eans_total() / state), "0.305");
-    let fy2025 = years.last().expect("FY2025").category_three;
-    assert!((fy2025 - 242_688_919.0).abs() < 0.5);
-    assert!(eans_total() > fy2025);
+    assert_eq!(format!("{:.3}", eans_total() / state), "0.251");
+    let fy2026 = years.last().expect("FY2026").category_three;
+    assert!((fy2026 - 247_751_898.0).abs() < 0.5);
+    assert!(eans_total() > fy2026);
 
     // Category 3 is the three state lines and nothing else.
     assert!(!nonpublic_support::CATEGORY_THREE.contains(&EANS_ALI));

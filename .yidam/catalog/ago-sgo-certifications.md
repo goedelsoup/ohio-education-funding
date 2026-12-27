@@ -1,7 +1,3 @@
----
-used-by:
-  - ../corpus/program/scholarship-donation-credit.yml
----
 # Scholarship granting organization certifications — Ohio Attorney General
 
 **Source.** Ohio Attorney General, Charitable Law Section, which certifies organizations under

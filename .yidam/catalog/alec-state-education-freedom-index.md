@@ -1,9 +1,3 @@
----
-used-by:
-  - ../corpus/model-policy/education-savings-account-act.yml
-  - ../corpus/model-policy/parental-choice-scholarship-act.yml
-  - ../corpus/program/edchoice-expansion.yml
----
 # ALEC — Index of State Education Freedom (2025, 2nd edition)
 
 **Source.** American Legislative Exchange Council, *2025 ALEC Index of State Education Freedom: A

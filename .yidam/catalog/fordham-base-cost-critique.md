@@ -1,8 +1,3 @@
----
-used-by:
-  - ../corpus/formula-component/fsfp-base-cost-calculation.yml
-  - ../corpus/parameter/base-cost-per-pupil.yml
----
 # Fordham Institute — Ohio Base Cost Model Commentary
 
 **Source.** Thomas B. Fordham Institute (Ohio), commentary series on the Fair School Funding

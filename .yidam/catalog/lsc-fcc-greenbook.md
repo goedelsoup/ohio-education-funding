@@ -1,8 +1,3 @@
----
-used-by:
-  - ../corpus/legislation/hb-96-2025.yml
-  - ../corpus/parameter/cfap-required-percentage.yml
----
 # LSC Greenbook — Ohio Facilities Construction Commission
 
 **Source.** Ohio Legislative Service Commission, Legislative Budget Office. *Greenbook: LBO

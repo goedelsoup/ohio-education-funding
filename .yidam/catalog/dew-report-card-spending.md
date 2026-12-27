@@ -1,7 +1,3 @@
----
-used-by:
-  - ../corpus/metric/expenditure-per-equivalent-pupil.yml
----
 # Ohio School Report Cards — District Spending Per Pupil
 
 **Source.** Ohio Department of Education and Workforce, Ohio School Report Cards, district-level

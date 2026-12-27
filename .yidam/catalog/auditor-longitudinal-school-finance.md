@@ -1,7 +1,3 @@
----
-used-by:
-  - ../corpus/metric/per-pupil-operating-expenditure.yml
----
 # Longitudinal School Finance Study — Ohio Auditor of State
 
 **Source.** Ohio Auditor of State (Keith Faber), *Longitudinal School Finance Study: A Special

@@ -1,11 +1,3 @@
----
-used-by:
-  - ../corpus/accountability-regime/essa.yml
-  - ../corpus/intervention/lea-level-action.yml
-  - ../corpus/intervention/more-rigorous-interventions.yml
-  - ../corpus/revenue-stream/idea-part-b.yml
-  - ../corpus/revenue-stream/title-i.yml
----
 # Ohio's Consolidated State Plan under ESSA, and the April 2026 School Improvement amendment
 
 **Source.** Ohio Department of Education and Workforce, *Ohio's Consolidated State Plan* submitted

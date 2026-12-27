@@ -1,7 +1,3 @@
----
-used-by:
-  - ../corpus/program/edchoice-scholarship.yml
----
 # Budget Footnotes — the Legislative Budget Office's monthly report
 
 **Source.** Ohio Legislative Service Commission, Legislative Budget Office, *Budget Footnotes*.

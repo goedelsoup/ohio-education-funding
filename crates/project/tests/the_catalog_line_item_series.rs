@@ -63,16 +63,16 @@ fn rows() -> Vec<Row> {
 #[test]
 fn every_edition_that_exists_is_here_and_the_duplicate_is_not() {
     /*
-     * Eighteen, not nineteen. The 2012 URL resolves and serves a PDF, and it is the 2011 edition
+     * Nineteen, not twenty. The 2012 URL resolves and serves a PDF, and it is the 2011 edition
      * byte for byte — same SHA-256, same length. The first pass at this connector counted it as an
      * edition because it checked status codes; wiring it would have put every FY2012 and FY2013
      * enacted appropriation in this fixture twice, under two vintages that are one document.
      */
     let editions: BTreeSet<u16> = rows().iter().map(|r| r.edition).collect();
-    assert_eq!(editions.len(), 18, "{editions:?}");
+    assert_eq!(editions.len(), 19, "{editions:?}");
     assert!(!editions.contains(&2012), "the duplicate edition came back");
     assert_eq!(*editions.iter().next().unwrap(), 2006);
-    assert_eq!(*editions.iter().next_back().unwrap(), 2025);
+    assert_eq!(*editions.iter().next_back().unwrap(), 2026);
 }
 
 #[test]

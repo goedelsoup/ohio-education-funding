@@ -1,7 +1,3 @@
----
-used-by:
-  - ../corpus/revenue-stream/school-district-income-tax.yml
----
 # Table SD-2-Q4 — school district income tax distributions, by district
 
 **Source.** Ohio Department of Taxation, tax data series, school district data. Two workbooks:

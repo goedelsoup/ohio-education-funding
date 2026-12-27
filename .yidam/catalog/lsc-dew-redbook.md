@@ -1,18 +1,3 @@
----
-used-by:
-  - ../corpus/formula-component/fsfp-transportation.yml
-  - ../corpus/legislation/hb-119-2007.yml
-  - ../corpus/legislation/hb-166-2019.yml
-  - ../corpus/legislation/hb-49-2017.yml
-  - ../corpus/legislation/hb-59-2013.yml
-  - ../corpus/legislation/hb-64-2015.yml
-  - ../corpus/legislation/hb-95-2003.yml
-  - ../corpus/program/auxiliary-services.yml
-  - ../corpus/program/emergency-assistance-to-nonpublic-schools.yml
-  - ../corpus/program/nonpublic-administrative-cost-reimbursement.yml
-  - ../corpus/revenue-stream/lottery-profits.yml
-  - ../corpus/revenue-stream/property-tax-exemption-compensation.yml
----
 # LSC Redbook — Ohio Department of Education and Workforce
 
 **Source.** Ohio Legislative Service Commission, Legislative Budget Office. *Redbook: Ohio

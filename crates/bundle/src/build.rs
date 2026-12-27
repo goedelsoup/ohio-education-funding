@@ -1555,8 +1555,8 @@ fn nonpublic_placement(districts: &[District]) -> NonpublicPlacement {
 
 /// The federal channels beside Category 3, each at the last year its source answers for.
 ///
-/// Not summed into [`NonpublicSupport::total`] and not given Category 3's year: EANS closed in
-/// FY2025 and the allocation panel stops at FY2024, while Category 3 runs to the model year. A
+/// Not summed into [`NonpublicSupport::total`] and not given Category 3's year: EANS last spent in
+/// FY2026 and the allocation panel stops at FY2024, while Category 3 runs to the model year. A
 /// shared year would put a zero beside an appropriation, or an appropriation beside nothing.
 fn nonpublic_federal(category_three_year: u16) -> Vec<NonpublicFederal> {
     use project::ledger::nonpublic_federal as source;

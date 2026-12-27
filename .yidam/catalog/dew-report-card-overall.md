@@ -1,7 +1,3 @@
----
-used-by:
-  - ../corpus/intervention/academic-distress-commission.yml
----
 # Ohio School Report Cards — District High-Level Ratings
 
 **Source.** Ohio Department of Education and Workforce, Ohio School Report Cards, district-level

@@ -1,7 +1,3 @@
----
-used-by:
-  - ../corpus/program/auxiliary-services.yml
----
 # Chartered nonpublic enrollment by building, 1977–2025
 
 **Source.** Ohio Department of Education and Workforce, **Enrollment Data**, under Frequently

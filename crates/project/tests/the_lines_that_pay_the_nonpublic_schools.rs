@@ -47,9 +47,10 @@ type Line = (&'static str, [Pin; 8]);
 fn the_three_lines_carry_eight_years_each_at_one_vintage() {
     /*
      * The pins. Each row is (fiscal year, kind, amount), and the kind is pinned beside the
-     * amount on purpose: the last two years of any series are appropriations and the rest are
-     * actuals, so a pin that carried only the number would go on passing through the FY2026
-     * close that turns $170,292,963 into whatever was spent.
+     * amount on purpose: the last year or two of any series are appropriations and the rest are
+     * actuals, so a pin that carried only the number would go on passing through a close. The
+     * 2026 edition's close of FY2026 turned the $170,292,963 appropriated for auxiliary services
+     * into $170,413,427 spent, and left FY2027 an adjusted appropriation.
      */
     let expected: [Line; 3] = [
         (
@@ -61,8 +62,8 @@ fn the_three_lines_carry_eight_years_each_at_one_vintage() {
                 (2023, "actual", 158_189_613.0),
                 (2024, "actual", 162_864_614.0),
                 (2025, "actual", 166_816_769.0),
-                (2026, "appropriation", 170_292_963.0),
-                (2027, "appropriation", 172_262_613.0),
+                (2026, "actual", 170_413_427.0),
+                (2027, "adjusted", 172_262_613.0),
             ],
         ),
         (
@@ -74,8 +75,8 @@ fn the_three_lines_carry_eight_years_each_at_one_vintage() {
                 (2023, "actual", 71_500_744.0),
                 (2024, "actual", 73_440_062.0),
                 (2025, "actual", 75_337_397.0),
-                (2026, "appropriation", 76_935_110.0),
-                (2027, "appropriation", 77_824_960.0),
+                (2026, "actual", 76_773_006.0),
+                (2027, "adjusted", 77_824_960.0),
             ],
         ),
         (
@@ -87,8 +88,8 @@ fn the_three_lines_carry_eight_years_each_at_one_vintage() {
                 (2023, "actual", 383_481.0),
                 (2024, "actual", 573_700.0),
                 (2025, "actual", 534_753.0),
-                (2026, "appropriation", 650_000.0),
-                (2027, "appropriation", 650_000.0),
+                (2026, "actual", 565_465.0),
+                (2027, "adjusted", 650_000.0),
             ],
         ),
     ];
@@ -118,7 +119,7 @@ fn the_category_is_a_quarter_of_a_billion_a_year() {
         (2023, 230_073_838.0),
         (2024, 236_878_376.0),
         (2025, 242_688_919.0),
-        (2026, 247_878_073.0),
+        (2026, 247_751_898.0),
         (2027, 250_737_573.0),
     ] {
         let year = nonpublic::at(&category, fiscal_year).expect("a year of the category");
@@ -215,7 +216,7 @@ fn an_edition_changes_a_year_only_by_changing_its_basis() {
 
     for ali in nonpublic::CATEGORY_THREE {
         let restated = nonpublic::restatements(ali);
-        assert_eq!(restated.len(), 27, "{ali}");
+        assert_eq!(restated.len(), 29, "{ali}");
         let standing: Vec<_> = restated
             .iter()
             .filter(|restatement| !restatement.is_kind_transition())

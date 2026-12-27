@@ -14402,11 +14402,26 @@ pub static FIGURES: &[Figure] = &[
         },
     },
     Figure {
-        key: "project/eans-total-fy2022-fy2025",
+        key: "project/eans-actual-fy2026",
         owner: "crates/project",
         unit: Unit::Dollars,
-        label: "Everything EANS spent across its four years, nominal — more than Category 3 spent in FY2025, its largest year",
-        pinned: 285_407_838.0,
+        label: "3HQ0 200651 Emergency Assistance to Non-Public Schools, FY2026 actual — the year after the corpus had the grant ending",
+        pinned: 11_997_022.0,
+        tolerance: 0.5,
+        compute: |_| {
+            project::ledger::nonpublic_federal::eans(FiscalYear(2025))
+                .iter()
+                .find(|year| year.fiscal_year == 2026)
+                .expect("EANS spent in FY2026")
+                .nominal
+        },
+    },
+    Figure {
+        key: "project/eans-total",
+        owner: "crates/project",
+        unit: Unit::Dollars,
+        label: "Everything EANS spent, FY2022 through FY2026, nominal — more than Category 3 spent in FY2026, its largest year",
+        pinned: 297_404_860.0,
         tolerance: 0.5,
         compute: |_| project::ledger::nonpublic_federal::eans_total(),
     },
@@ -14441,12 +14456,12 @@ pub static FIGURES: &[Figure] = &[
         },
     },
     Figure {
-        key: "project/eans-against-category-three-fy2022-fy2025",
+        key: "project/eans-against-category-three",
         owner: "crates/project",
         unit: Unit::Share,
-        label: "EANS as a fraction of Category 3 over the same four years, both nominal — a \
-                comparison of size, never a sum",
-        pinned: 0.305,
+        label: "EANS as a fraction of Category 3 over the same five years, FY2022 through FY2026, \
+                both nominal — a comparison of size, never a sum",
+        pinned: 0.251,
         tolerance: 0.0005,
         compute: |_| {
             let years = project::ledger::nonpublic_federal::against_category_three();

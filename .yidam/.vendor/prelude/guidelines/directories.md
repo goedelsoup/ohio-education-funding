@@ -23,6 +23,9 @@ After bootstrap, a derived repository has two tiers:
 - `.yidam/sources/` — source packs this repository wrote *(created on first use)*
 - `.yidam/corpus/` — the living knowledge graph
 - `.yidam/tonpa.toml` and `.yidam/tonpa/` — the corpora this one depends on, and where they land
+- `.yidam/asks/` — questions this repository put to those corpora *(created on first use)*
+- `.yidam/roles/` — rules written once, in their own terms, for other corpora *(created on first use)*
+- `.yidam/intersections/` — which of this repository's terms a role's terms mean *(created on first use)*
 - `.yidam/decisions/` — structured records of choices made during this repo's life
 - `.yidam/capabilities.toml` — what may run here, what it reads and what it writes
 - `.yidam/runs/` — one receipt per capability: what ran, against what, producing which bytes
@@ -136,7 +139,7 @@ It sits in a table looking exactly like a number that is still true.
 Two mechanisms, in order of preference:
 
 - **A REGEN block**, where the figure is one the CLI already computes. It is regenerated rather
-  than checked, so it cannot drift at all. See `yidam status`, `corpus-index`, `catalog-audit`.
+  than checked, so it cannot drift at all. See `yidam status`, `corpus-index`, `catalog audit`.
 - **A test**, where the prose is narrative and a REGEN block would flatten it. Read the
   document, parse the figures it publishes, and assert them against the corpus — along with the
   existence of every repo-relative path it links.
@@ -232,17 +235,16 @@ location:
     description: publisher's copy   # required only when there are several locations
   - kind: identifier         # scheme:local-id
     value: doi:10.1167/tvst.8.5.14
-used-by:
-  - ../corpus/concept/confounding.yml
 artifacts:                     # optional; what was actually obtained
   - sha256: 9f2c8e…            # 64 lowercase hex — the content address
     bytes: 4194304
     media_type: application/pdf
     retrieved: 2026-08-22
     from: 0                    # which `location` it came from, or a URL
+    resource: eo_oh.csv        # optional; which file or query at that location
     vault: sources             # optional; overrides the route its kind takes. `none` = local only
     redistributable: false     # whether they may leave this machine at all
-    readings:                  # optional; written by `yidam catalog-extract`
+    readings:                  # optional; written by `yidam catalog extract`
       - sha256: 41d0a7…
         media_type: text/plain
         by: pdf-extract 0.12.1 # or <pack>@<version>/<transform>@sha256:<hash>
@@ -255,6 +257,10 @@ artifacts:                     # optional; what was actually obtained
 - **`kind: identifier`** takes `scheme:local-id`, such as `pmc:PMC6753881`, and the source pack
   declaring that scheme fetches it. `yidam migrate locations` rewrites an older `kind: doi` or
   `kind: pmc`.
+- **A `file` location with `commit:` is a pinned read of code**: `value` at that commit, a path
+  from the repository's top level, and a directory pins a tree. Write all 40 digits. `repo:`
+  names a `.yidam/tonpa.toml` dependency and is absent for this repository. `symbol:`, such as
+  `game::Defaults::load`, must occur at `commit` by its last segment. `lint` resolves every pin.
 
 - **`obtained: false`** declares a source registered ahead of the extraction that will use it.
   It exempts the entry from `catalog-uncited` — which is the honest reason for a source nothing
@@ -277,16 +283,7 @@ artifacts:                     # optional; what was actually obtained
   lint` says which of the two it used, every time. **Expiry is reported, never enforced**, and it
   does not claim the source changed: it claims nobody has looked.
   [why](directories.evidence.md#ttl-days-days-not-commits)
-- **`used-by`** is optional and hand-maintained, so it can drift; the citations cannot. Both are
-  kept so the disagreement is visible rather than averaged away (`catalog-used-by-drift`).
-  Declaring a list asserts it is current.
-
-  **Omitting the key and writing `used-by: []` are different declarations.** No key at all says
-  nothing about what cites the entry, and nothing checks it — that is the honest state for an
-  entry whose list you do not intend to maintain. An empty sequence says *nothing cites this*,
-  which is a claim, and it is checked like any other: once a node cites the entry, the claim is
-  false and `catalog-used-by-drift` reports it. `catalog-reconcile` repairs an empty list for
-  the same reason it repairs a wrong one, and still leaves an absent key alone.
+- **An entry does not list what cites it**; `yidam catalog audit` reports that from the citations.
 
 - **`artifacts`** is what makes `obtained: true` *demonstrable*: the flag says a source was
   fetched, and a digest is what makes the claim checkable.
@@ -304,6 +301,9 @@ artifacts:                     # optional; what was actually obtained
     case-insensitive and a content-addressed store is not.
     `catalog-artifact-malformed` reports the rest: a digest of the wrong length or alphabet, or a
     `from:` index naming a location the entry does not declare.
+  - `resource` names **which file or query at that location** these bytes are, when it serves
+    several. A new digest supersedes only a record with the same `from:` and `resource:`.
+    [why](directories.evidence.md#resource-key)
   - `vault` says **where these bytes may be kept**, and is optional. Omitted, the artifact goes
     wherever the config routes its kind: a lone vault that declares no `holds` takes
     everything, and where there are several, the one whose `holds` lists `catalog` takes it.
@@ -335,6 +335,17 @@ rather than embedding a full citation.
 `links:` target. Naming the slug in a sentence is not one, and the checks agree with that.
 [why](directories.evidence.md#a-citation-is-a-link)
 
+**A table the corpus draws on is declared by a `dataset` entry.** The entry's one `file`
+location names a tracked `.tsv` or `.csv`. Its `columns:` list each column's `name` and `type`
+(`string`, `number`, `date` or `ref`), with `required`, `unit` and `values` as a list property's
+`fields:` take them. Its `key:` names the columns a row is cited by, as
+`sos-receipts.md#row=OH-2025-88412,3`. `table-declaration-invalid` reports a declaration that
+cannot be held to, `table-shape` a file that departs from it, and `table-ref-unresolved` a `ref`
+cell naming no node. `yidam run` refuses a step that reads or writes such a file, and the kit's
+`table()` reads one with the declared types. Records alike enough to template are rows of one
+table, not a node each. A figure computed over a table reaches prose as a signal a calculator
+wrote.
+
 ---
 
 ## `.yidam/corpus/`
@@ -365,6 +376,12 @@ from here* or *does this corpus cover that*. See [Reading the corpus](reading-th
   question about its class — a statutory obligation quoting the text it arises from is not the
   length of a person — so the class is where the number lives, if a corpus wants one.
   [why](directories.evidence.md#max-lines-measures-prose)
+- An artifact about an entity is a node of its own. A plan, a brief or a decision log goes in a
+  class of its own and links to the entity it concerns. The entity node states what is true of
+  it, and the artifact node states what was done about it. An account that has grown to argue
+  several claims is several claim nodes, each linked from the one that cites it. Either kind of
+  growth makes the outlier `node-too-many-passages` reports, at every class, whatever its
+  `max_lines:`.
 - A class may name the type that implements it, with `implemented_by:` in its `.ont.yml`.
   `unimplemented-class` then **gates** when the tree defines no `struct` or `enum` of that
   name: the class stated a fact about `crates/`, and a missing type contradicts it rather than
@@ -421,7 +438,7 @@ postinstall hook as a warning and exits 0 regardless, so run `mise run tonpa-ins
 own and read its exit code. [why](directories.evidence.md#tonpa-install-exits-quietly)
 
 **Reading a dependency needs no network, and the light build can do it.** The `tonpa` feature
-buys resolving, fetching and locking. `query --across`, `neighbors` and `get_node` read a
+buys resolving, fetching and locking. `query --across`, `retrieve` and `get_node` read a
 corpus already on disk, and a path dependency is never on disk under `.yidam/tonpa/` at all —
 its declaration is the only record it exists.
 
@@ -433,6 +450,39 @@ and a `span:` is a claim about text no read-tool checks. `yidam lint` decides it
 **Whether `.yidam/tonpa/` should be committed is not settled here.** The gitignore template
 does not name it, and no derived repository has yet declared a dependency.
 [why](directories.evidence.md#tonpa-ignore-unsettled)
+
+---
+
+## `.yidam/asks/`
+
+Questions to the corpora this one depends on, one file each under `.yidam/asks/<package>/`.
+Authored, committed, never a corpus node. The format is in
+[agent-conduct.md](agent-conduct.md#when-you-have-a-question-for-a-corpus-you-depend-on).
+
+---
+
+## `.yidam/roles/` (optional)
+
+A rule corpus's norms, written in a vocabulary of the role's own, one directory per role.
+
+**What belongs here:** `<role>/role.toml` naming the norm class, the property holding each
+norm's query, the parameters a norm may hold, and the role's classes, properties and
+relationships; `<role>/fixtures/*.toml`,
+small subjects in the role's terms; and each norm's `.rego` judge, `_test.rego` and `.glu`
+measure. `yidam intersect check` runs every norm against every fixture.
+
+---
+
+## `.yidam/intersections/` (optional)
+
+One binding per file, `<name>.toml`: a subject corpus, layers naming a role in a dependency
+or here, and which of the subject's classes, properties and relationships each role term means.
+`yidam intersect run <name>` reports which subject nodes each norm applies to, and every term
+the binding leaves unbound as a gap. `yidam intersect check` fails on a gap. With `--land`, and
+every seat pinned or local at `HEAD`, the run commits its rows under `.yidam/runs/intersect/`.
+
+A file with `[template]` and `[[seats]]` is a collation: `yidam intersect collate <name>` reads
+one role against each seat's corpus and prints one table.
 
 ---
 
@@ -461,6 +511,10 @@ rationale: |
 **Lifecycle:** Written during bootstrap for genesis-level choices; written by agents or the
 sangha for subsequent choices. Decision files are permanent records — they are not updated when
 a decision is superseded; the new one names the prior one by `id` in `supersedes:`.
+
+A record of reading the ontology is marked `reviews: ontology`, whether or not a class changed.
+A draft a person refused is named under `declines:`, as `node:` with `finding:`, or `class:` with
+`edge:`, `values:` or `edge_policy:`, and `yidam propose` does not draft it again.
 
 ---
 
@@ -523,10 +577,10 @@ by hand. Declaring the paths is what turns the assumption into a gate.
 carries the node's own text, composed from `.yidam/corpus/` **and** `.yidam/catalog/`. A bundle
 carries the index inside it.
 
-So a path declared private that overlaps either directory makes the index private too, and
-`yidam vault push --index` refuses on exactly that ground, naming the path — the same rule
-`sadhana/github/workflows/release.yml` applies to a bundle, extended to the channel a vault
-opens. [why](directories.evidence.md#derived-artifacts-inherit-privacy)
+So a declared path that overlaps what an artifact is built from refuses it whole, naming the
+path: a release, `yidam vault push --index`, every `yidam export`, `yidam serve` where others can
+reach it. Two audiences are two repositories joined by a dependency.
+[why](directories.evidence.md#derived-artifacts-inherit-privacy)
 
 A declared directory holding only a `README.md` or a `.gitkeep` is a statement of intent rather
 than material, and does not refuse.
@@ -647,7 +701,7 @@ naming both paths, and an unrecognized subcommand adds which binary refused it. 
 What a pipeline may do in this repository, and the record that it did it.
 
 The commit vocabulary in [GRAPH.md](../GRAPH.md) names acts a *pipeline* performs rather than
-acts a person performs — `extract`, `refresh`, `compute`, `reconcile`. A repository with no
+acts a person performs, e.g. `extract`, `refresh`, `compute`, `reconcile`. A repository with no
 manifest has none of them, which is the ordinary state: the agent invokes a calculator by hand
 and a person writes the subject line afterwards. **That is the moment provenance is invented
 rather than recorded**, and a manifest is how a repository says which of those acts it can
@@ -729,12 +783,22 @@ and `$YIDAM_INPUT_COMMIT` — and, when its `reads` admit any corpus node, a fif
 names a file holding the corpus as `yidam` itself parsed it. Node classes, labels and properties,
 and every link with its target already resolved to a repository-relative path.
 
+`$YIDAM_INPUT_COMMIT` is for a step that reads history or names what it measured. Do not write it
+into an output: the receipt already records it, and an output that carries it is new at every run,
+so a re-run can never show that the answer held. Where a consumer requires it, name the output
+under `stamps_input_commit`, and a re-run compares it with the commit masked.
+
 **A step that is handed bytes parses them, and a second parser is a second answer.** The reason
 this is in the contract rather than left to each calculator is that the alternative is not
 hypothetical: `travel-tier` used to carry a regex over node YAML and an awk re-implementation of
 link resolution, neither of which anything compared against `yidam`'s own, and either of which
 could disagree with `yidam graph` about the same corpus without any gate noticing.
 [why](directories.evidence.md#resolved-corpus-is-handed-over)
+
+**A list reaches a step item by item, and a list of records field by field.** Each item is a
+`prop` row keyed `<key>[<i>]`, and each field of a record — the shape `fields:` declares — is
+keyed `<key>[<i>].<field>` with its kind and value. Nesting deeper than that states its kind
+and no value, because the class contract gives it no shape to resolve.
 
 **It is sliced to what the step reads, and `exists` is not.** The file describes exactly the nodes
 the step's `reads` admit, so it grants no view the scratch tree does not already grant. But
@@ -746,8 +810,8 @@ calculator told otherwise would report every link out of its own subtree as brok
 calculator reads, so it makes their steps stale, exactly as editing a calculator's own script
 does. [why](directories.evidence.md#resolved-corpus-in-the-input-state)
 
-A step whose `reads` admit no corpus node is handed no `$YIDAM_GRAPH` and the name is removed from
-the environment rather than left empty, so a script may test for it. `disclosure-envelope` above
+A step whose `reads` admit no corpus node is handed no `$YIDAM_GRAPH` at all, rather than an
+empty one, so a script may test for it. `disclosure-envelope` above
 is such a step: it reads the first step's answer, not the first step's inputs.
 
 ### `after` — what must be up to date first
@@ -777,9 +841,9 @@ the age is measured from the commit that last carried the receipt.
 the binary. A capability with no `ageing_days` is decided by its input state alone, which is
 right for anything that is a function of what it reads.
 
-**The verb decides where a run's commit goes, and nothing else does.** An operational verb —
-`compute`, `extract`, `refresh`, `reconcile` — advances the branch you invoked the run from. An
-epistemic verb — `establish`, `revise`, `resolve` — lands on `propose/<head>` instead, and your
+**The verb decides where a run's commit goes, and nothing else does.** An operational verb, e.g.
+`compute` or `extract` (GRAPH.md lists all), advances the branch you invoked the run from. An
+epistemic verb, e.g. `establish` or `revise`, lands on `propose/<head>` instead, and your
 branch does not move. So a run *can* open a question about a number, and the proposal branch is
 where to look for what it produced: merge it to accept it, delete it to reject it. Nothing merges
 itself.
@@ -787,8 +851,8 @@ itself.
 **There is no path, and no config value, by which a run advances the current branch with an
 epistemic commit.** [why](directories.evidence.md#epistemic-runs-have-no-escape-hatch)
 
-**Credentials are named, never carried.** A capability declares which secret it needs by name;
-the value arrives from the environment. A committed file is not a place for a secret — the same
+**Credentials are named, never carried.** A capability declares which secret it needs by name,
+in `pass_env`; the value arrives from the environment. Nothing undeclared does. A committed file is not a place for a secret — the same
 rule `.yidam/vault` states for bytes.
 
 ### `.yidam/runs/`
@@ -801,7 +865,8 @@ lives.
 
 Since `format_version: 2` it can also record what produced the output: `model`, `version`,
 `config` and `image_digest`, each only where it applies. They are not part of the input state, so
-upgrading yidam does not make a step stale. An `image_digest` comes only from an image reference
+upgrading yidam does not make a step stale. Format 3 hashes the input state over JSON, not YAML,
+so a format-2 receipt is reported as recorded under the old format and re-recorded once. An `image_digest` comes only from an image reference
 pinned by `@sha256:`, never from a tag.
 
 **A receipt carries no timestamp.** The commit it lands in has a committer date, which is the
@@ -811,6 +876,12 @@ real one — and it is what an `ageing_days` interval is measured against.
 A step re-run under an ageing rule whose answer had not moved is the one case that commits
 without changing an output: the receipt names a new input commit, and that commit is the record
 that somebody looked. [why](directories.evidence.md#receipt-records-a-look)
+
+`yidam intersect run <name> --land` keeps a receipt of another shape,
+`.yidam/runs/intersect/<name>/record.json`: each row of the report with the binding, the rule
+files and the pins it rests on. It says what those files returned, not what you assert, and
+nothing in the corpus reads it. A `[[derive.records]]` mapping with `package` makes
+`yidam derive check` fail with `derive-record-stale` once any of them has moved.
 
 **Where the output goes is your decision and it is a real one.** Writing a derived figure onto a
 node asserts, silently and for every instance, that the figure is a measurement. Prefer a
@@ -854,6 +925,22 @@ is not a signal about the node as it stands.
 calculators both emitting `tier` is one name meaning two things, and a reader that picked a
 winner would make the other silently absent. `yidam doctor` reports the collision and names both
 files. [why](directories.evidence.md#computed-signal-names-are-repository-wide)
+
+**Prose that quotes a signal holds it in a block, not a copy.** A copied figure still reads as
+current after a recompute moves it. In a node file the block names a signal from that node's own
+row. Anywhere else it names the node first:
+
+```yaml
+description: |
+  Travels as <!-- REGEN: yidam signal travels_as -->open<!-- /REGEN --> below the impoundment.
+```
+
+`yidam run` refreshes every block in its `compute:` commit, and `yidam regen --check` reports a
+stale one.
+
+**A run refuses a table a later reader would refuse.** `yidam run` reads each output before it
+lands, so a misindented block or a row keyed on a missing node is never committed. The kit in
+`.vendor/prelude/kit/` writes a table that passes, from Python or from Rust.
 
 **Nothing creates this directory.** A repository declaring no calculator has nothing to put in
 it, and a run is the only thing that writes here. `yidam doctor` asks what is in it and whether
@@ -901,8 +988,13 @@ a provenance label. [why](directories.evidence.md#authorship-requires-an-address
 Only `excluded` produces silence, and it is named so that a reviewer meeting it in the manifest
 sees the escape hatch as one. The other two are still real defects — simply somebody else's.
 
-`.yidam/.vendor/` is built in as `imported` and is not declared here: it is yidam's claim about
-a directory yidam manages, not this repository's.
+Two regions are built in and are not declared here. Each is yidam's claim about a directory
+yidam manages, not this repository's:
+
+- `.yidam/.vendor/` is `imported`.
+- Each unpacked dependency under `.yidam/tonpa/` is `excluded`. That covers every subdirectory,
+  but not `tonpa.lock` beside them. Its relative links were written to resolve in the corpus it
+  was copied from. So none of them is a defect here, and none is a defect upstream.
 
 **A declaration that matches nothing is reported** — `authorship-region-stale` — because the
 entry that outlives its directory quietly excuses a path somebody later creates under the same
@@ -1042,6 +1134,10 @@ What makes such a report actionable, in rough order of value:
   not an issue.
 - **Whether you worked around it**, and where, so the workaround can be removed when the fix
   lands.
+
+**Cite the issue as `goedelsoup/yidam#<n>` in the commit that carries the workaround.**
+`phase settle` drafts a report when a phase adds files outside the directories above and cites
+none. `yidam cohort` counts citations.
 
 Do not send corpus content. A finding is about the template; the domain material that exposed it
 usually should not leave the repository, and often may not.

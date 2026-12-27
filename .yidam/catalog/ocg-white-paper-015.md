@@ -1,8 +1,3 @@
----
-used-by:
-  - ../corpus/formula-component/temporary-transitional-aid-guarantee.yml
-  - ../corpus/metric/per-pupil-operating-expenditure.yml
----
 # OCG White Paper No. 015 — Has Ohio Been Defunding Public Education?
 
 **Source.** Ohio Common Ground Research Center, "Has Ohio Been Defunding Public Education? A

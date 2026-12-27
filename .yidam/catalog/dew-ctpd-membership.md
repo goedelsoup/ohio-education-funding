@@ -1,7 +1,3 @@
----
-used-by:
-  - ../corpus/parameter/career-technical-category-multiples.yml
----
 # Career-Technical Planning District Membership
 
 **Source.** Ohio Department of Education and Workforce, Ohio School Report Cards data API.

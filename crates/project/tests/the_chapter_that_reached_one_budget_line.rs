@@ -15,7 +15,7 @@
 //!
 //! Ohio replaced its school funding formula with a new chapter of the Revised Code in 2009.
 //! **R.C. 3306 reaches exactly one line of the state budget, in exactly three editions**, and
-//! appears nowhere else in eighteen. The Evidence-Based Model's whole footprint in the
+//! appears nowhere else in nineteen. The Evidence-Based Model's whole footprint in the
 //! appropriation record is GRF 200550.
 
 use edfund_core::FiscalYear;
@@ -157,12 +157,12 @@ fn the_lottery_line_is_authorised_under_the_lottery_chapter_and_not_the_school_f
 #[test]
 fn every_edition_is_read_and_a_basis_may_name_no_chapter_at_all() {
     let authority = line_origins::authority();
-    assert_eq!(authority.len(), 2008, "rows in the basis fixture");
+    assert_eq!(authority.len(), 2098, "rows in the basis fixture");
 
     let mut editions: Vec<u16> = authority.iter().map(|line| line.edition).collect();
     editions.dedup();
-    assert_eq!(editions.len(), 18, "editions, and they arrive in order");
-    assert_eq!((editions[0], editions[17]), (2006, 2025));
+    assert_eq!(editions.len(), 19, "editions, and they arrive in order");
+    assert_eq!((editions[0], editions[18]), (2006, 2026));
 
     // About three quarters of entries cite only session-law sections. Reported as none rather
     // than inferred from an earlier edition, because a line item number is reused.

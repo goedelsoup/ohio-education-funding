@@ -99,7 +99,7 @@ Sorted by: type, then slug.
 | [`ohio-session-laws`](ohio-session-laws.md) | Ohio session laws — the appropriation acts themselves | 4 |
 | [`us-public-laws`](us-public-laws.md) | United States public laws — the enrolled federal acts | 1 |
 
-72 entries, 0 not yet cited by any corpus node. 490 retrieved files are pinned by SHA-256 in [`crates/connect/source-digests.txt`](../../crates/connect/source-digests.txt).
+72 entries, 0 not yet cited by any corpus node. 491 retrieved files are pinned by SHA-256 in [`crates/connect/source-digests.txt`](../../crates/connect/source-digests.txt).
 <!-- /REGEN -->
 
 ## Adding a source
@@ -108,13 +108,11 @@ Sorted by: type, then slug.
    datasets and APIs (`dew-foundation-payments`, `ohio-tax-abstract`).
 2. Include: source name, type, location or access method, one-sentence description of
    what it contains, any access constraints.
-3. Open the file with `used-by: []` frontmatter, as every entry here does. Never fill it by hand:
-   it is the corpus nodes that cite the entry, and `yidam catalog-reconcile` writes it from the
-   citations after they are committed.
-4. Link from any corpus node that draws on it: `[Author Year](../catalog/<slug>.md)`.
+3. Link from any corpus node that draws on it: `[Author Year](../catalog/<slug>.md)`. The entry
+   does not list what cites it; the count in the table above is generated from the citations.
 
 Each entry used to carry a hand-kept `## Used by` list beside the generated count above, and 46 of
-58 were wrong or absent when checked (#497). Now `mise run //:graph-lint` fails when any `used-by`
-disagrees with the citations, and `web/tests/unit/links.spec.ts` holds it against the site's own
-cited-by list. What a citation cannot record — the crate, fixture or decision that reads a source,
+58 were wrong or absent when checked (#497). Nothing stores the list now: `yidam catalog audit`
+reports it from the citations, and `web/tests/unit/links.spec.ts` holds the generated count against
+the site's own cited-by list. What a citation cannot record — the crate, fixture or decision that reads a source,
 or why a node needs it — goes under `## Also read by`, in prose.

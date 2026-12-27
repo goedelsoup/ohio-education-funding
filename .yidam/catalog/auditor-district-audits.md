@@ -1,12 +1,3 @@
----
-used-by:
-  - ../corpus/education-agency/cleveland-municipal.yml
-  - ../corpus/education-agency/electronic-classroom-of-tomorrow.yml
-  - ../corpus/education-agency/northern-local-perry.yml
-  - ../corpus/education-agency/upper-arlington-city.yml
-  - ../corpus/revenue-stream/property-tax-exemption-compensation.yml
-  - ../corpus/revenue-stream/state-foundation-aid.yml
----
 # Auditor of State — district and service center audit reports
 
 **Source.** Auditor of State of Ohio. Annual financial audits of school districts and educational

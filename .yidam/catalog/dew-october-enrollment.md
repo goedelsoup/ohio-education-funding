@@ -1,8 +1,3 @@
----
-used-by:
-  - ../corpus/metric/enrolled-adm.yml
-  - ../corpus/scenario/fsfp-input-year-refresh.yml
----
 # October headcount by grade
 
 **Source.** Ohio Department of Education and Workforce, Frequently Requested Data → Enrollment

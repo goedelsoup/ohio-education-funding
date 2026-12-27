@@ -23,7 +23,7 @@
 //! # The other clause, which changes and is the point
 //!
 //! [`current`] reads the parenthetical and stops, for a stated reason: a line's origin does not
-//! change, so reading it eighteen times is eighteen chances for one edition to disagree with
+//! change, so reading it nineteen times is nineteen chances for one edition to disagree with
 //! another. The **first** clause is the opposite case. It names the Revised Code chapter and the
 //! act the line is authorised under *this* biennium, so it changes by design and the change is the
 //! information — see [`authority`], which reads every edition for exactly that reason.
@@ -31,7 +31,7 @@
 //! What it says about Ohio is sharper than it looks. Ohio replaced its school funding formula with
 //! a new chapter of the Revised Code in 2009, R.C. 3306, and **that chapter reaches exactly one
 //! line of the state budget, in exactly three editions of the Catalog** — GRF 200550, Foundation
-//! Funding, in 2009, 2010 and 2011 — and appears nowhere else in eighteen editions. Every other
+//! Funding, in 2009, 2010 and 2011 — and appears nowhere else in nineteen editions. Every other
 //! education appropriation kept citing the chapter it had cited before. The Evidence-Based Model's
 //! entire footprint in the appropriation record is one line item.
 //!
@@ -263,6 +263,17 @@ pub fn lines_under(chapter: &str) -> BTreeMap<u16, Vec<String>> {
     out
 }
 
+/// Whether a legal basis carries the Catalog's discontinued mark.
+///
+/// The publisher has spelled the mark two ways: `Discontinued line item` through the 2025 edition,
+/// and `Discontinued ALI` from 2026. Reading only the first marked none of the 2026 edition's
+/// twenty discontinued lines, and since only the newest edition is read, the flag went false for
+/// every line at once.
+fn marked_discontinued(basis: &str) -> bool {
+    let basis = basis.to_lowercase();
+    basis.contains("discontinued line item") || basis.contains("discontinued ali")
+}
+
 /// Pull `(act, general assembly)` out of an `originally established by` clause.
 fn established(basis: &str) -> (String, Option<u16>) {
     let Some(at) = basis.find("originally established by ") else {
@@ -299,7 +310,7 @@ fn established(basis: &str) -> (String, Option<u16>) {
 /// Every line item in the newest edition, with its origin.
 ///
 /// The newest edition only. Earlier ones are in the fixture and are not read here: a line's origin
-/// does not change, so restating it eighteen times would be eighteen chances for one edition's
+/// does not change, so restating it nineteen times would be nineteen chances for one edition's
 /// wording to disagree with another's and no way to adjudicate.
 #[must_use]
 pub fn current() -> Vec<LineOrigin> {
@@ -326,7 +337,7 @@ fn parse_current() -> Vec<LineOrigin> {
                     name: row.str(column::NAME).to_string(),
                     established_by,
                     general_assembly,
-                    discontinued: basis.to_lowercase().contains("discontinued line item"),
+                    discontinued: marked_discontinued(basis),
                 },
             ))
         })
@@ -343,4 +354,23 @@ fn parse_current() -> Vec<LineOrigin> {
         }
     }
     out.into_values().collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::marked_discontinued;
+
+    #[test]
+    fn both_spellings_of_the_discontinued_mark_are_read() {
+        assert!(marked_discontinued(
+            "Discontinued line item (originally established by H.B. 298 of the 119th G.A.)"
+        ));
+        assert!(marked_discontinued(
+            "Discontinued ALI (originally established by H.B. 298 of the 119th G.A.)"
+        ));
+        assert!(!marked_discontinued(
+            "Section 265.10 of H.B. 96 of the 136th G.A. (originally established by H.B. 487 of \
+             the 129th G.A.)"
+        ));
+    }
 }

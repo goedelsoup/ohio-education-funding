@@ -13,7 +13,7 @@ pub(super) const CATALOG: Connector = Connector {
     status: Status::Wired {
         still_blocked: Some(
             "wired for the education volume of every edition that has one — 2006 and 2008 \
-             through 2025, eighteen distinct documents — the 2012 URL serves the 2011 file byte for \
+             through 2026, nineteen distinct documents — the 2012 URL serves the 2011 file byte for \
              byte, and 2007 has no edition at all. The \
              Catalog is a standing reference restated each edition rather than a record of \
              what one act appropriated, so it does not replace `lsc-budget`'s greenbooks and \
@@ -282,6 +282,20 @@ pub(super) const CATALOG: Connector = Connector {
         ],
         note: "The 2025 edition of the education volume.",
     },
+    Source {
+        key: "cbli-edu-2026",
+        title: None,
+        url: "https://www.lsc.ohio.gov/assets/organizations/legislative-service-commission/\
+              files/2026-catalog-of-budget-line-items-edu.pdf",
+        filename: "cbli-edu-2026.pdf",
+        format: Format::Pdf,
+        catalog: Some("lsc-catalog-of-budget-line-items"),
+        fixtures: &[
+            crate::fixtures::CATALOG_FIXTURE,
+            crate::fixtures::CATALOG_BASIS_FIXTURE,
+        ],
+        note: "The 2026 edition of the education volume: the first to carry FY2026 actuals.",
+    },
     ],
 };
 
@@ -296,8 +310,8 @@ pub(super) const BUDGET: Connector = Connector {
              the greenbook route cannot reach — FY2006-07, whose greenbook has no line-item \
              table, and FY2012-13, whose workbook variants LSC serves as one file — are both \
              carried by the Catalog of Budget Line Items, which was probed and is not \
-             blocked, and is now extracted: eighteen distinct editions, 2006 and 2008 \
-             through 2025 less the 2012 URL, which serves the 2011 document byte for byte. \
+             blocked, and is now extracted: nineteen distinct editions, 2006 and 2008 \
+             through 2026 less the 2012 URL, which serves the 2011 document byte for byte. \
              See the `lsc-catalog` connector and `the-catalog-of-budget-line-items`. Before FY1999 there is still nothing — the Foundation Program era, \
              DeRolph I and the equal yield formula need the session laws, and the Catalog's \
              earliest edition reaches FY2002. The per-district simulations named in earlier \

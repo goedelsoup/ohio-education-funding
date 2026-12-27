@@ -2,7 +2,7 @@ class: program
 label: Emergency Assistance to Non-Public Schools
 summary: >-
   A federal pandemic grant that bought services for chartered nonpublic schools through public
-  agencies from FY2022 to FY2025: $285.4 million over four years, about a third of what
+  agencies from FY2022 to FY2026: $297.4 million over five years, about a quarter of what
   Category 3 paid in the same years. It is federal money beside Category 3 and is never part of it.
 description: |
   Fund 3HQ0, ALI 200651. The redbook names its source as FAL 84.425C, "Education Stabilization
@@ -39,18 +39,25 @@ description: |
 findings: |
   ### What it spent
 
-  The 2025 catalog edition records **$55,331,436** in FY2022, **$95,051,480** in FY2023,
-  **$86,446,473** in FY2024 and **$48,578,449** in FY2025: **$285,407,838** over the four years,
-  and nothing before or after. [verified]
+  The 2026 catalog edition records **$55,331,436** in FY2022, **$95,051,480** in FY2023,
+  **$86,446,473** in FY2024, **$48,578,449** in FY2025 and **$11,997,022** in FY2026:
+  **$297,404,860** over the five years. It restates the first four at the figures the 2025 edition
+  printed, records nothing before FY2022, and carries FY2027 as an adjusted appropriation of $0.
+  [verified]
   ([`crates/project`](../../../crates/project/tests/the_federal_money_beside_category_three.rs))
+
+  Until that edition this node said the grant ended with FY2025, because the newest edition held
+  then showed nothing spent after it. What the FY2026 spending paid for is not held. It may be the
+  last of the services or the reallocated balance described below, and the catalog does not say.
+  [open]
 
   ### It was never enacted
 
   Every catalog edition records the line's enacted appropriation as $0. The money arrived as a
   federal grant, and the line was raised mid-biennium. So the only appropriation figures are
-  adjusted ones, and the catalog states two of them: **$254,755,326** for FY2023 in the 2022
-  edition, and **$64,585,482** for FY2025 in the 2024 edition. No held edition states one for
-  FY2022 or FY2024, and none is filled in here. [verified]
+  adjusted ones, and the catalog states three of them: **$254,755,326** for FY2023 in the 2022
+  edition, **$64,585,482** for FY2025 in the 2024 edition, and $0 for FY2027 in the 2026 edition.
+  No held edition states one for FY2022, FY2024 or FY2026, and none is filled in here. [verified]
   ([`crates/project`](../../../crates/project/tests/the_federal_money_beside_category_three.rs))
 
   The unspent part did not lapse. In May 2023 "the Controlling Board approved the reallocation of
@@ -66,21 +73,21 @@ findings: |
 
   ### Beside Category 3, not inside it
 
-  Year by year EANS came to between a fifth and two fifths of what Category 3 paid: 24.3% in
-  FY2022, 41.3% in FY2023, 36.5% in FY2024 and 20.0% in FY2025. Over the four years together it
-  was **30.5%** of Category 3, and its four-year total is more than Category 3 paid in FY2025,
-  $242,688,919. [verified]
+  Through FY2025 EANS came to between a fifth and two fifths of what Category 3 paid each year:
+  24.3% in FY2022, 41.3% in FY2023, 36.5% in FY2024 and 20.0% in FY2025. In FY2026 it was 4.8%.
+  Over the five years together it was **25.1%** of Category 3, and its five-year total is more
+  than Category 3 paid in FY2026, $247,751,898. [verified]
   ([`crates/project`](../../../crates/project/tests/the_federal_money_beside_category_three.rs))
 
   These are comparisons of size and nothing more. A per-pupil figure that added the two would
   divide federal services by a state membership. It would also show an FY2023 jump that no
-  Category 3 line made and an FY2026 fall that was the grant ending, not a state cut.
+  Category 3 line made and an FY2026 fall that was the grant winding down, not a state cut.
 
   ### The line number has been three programs
 
   ALI 200651 was Child Nutrition Services in fund 5B1, then Title IID Technology in fund 3DM0
   under the 2009 stimulus, and only then EANS in fund 3HQ0. Read by ALI alone, the catalog shows
-  spending in FY2002-FY2004 and FY2010-FY2012 as well as FY2022-FY2025, and only the last four
+  spending in FY2002-FY2004 and FY2010-FY2012 as well as FY2022-FY2026, and only the last five
   years are this program. The series here is read by fund and line together, and a fourth use of
   the number would fail the test that pins the three. [verified]
   ([`crates/project`](../../../crates/project/tests/the_federal_money_beside_category_three.rs))
@@ -103,7 +110,7 @@ properties:
     source held here. [open]
   amount: |
     A weighted per-pupil amount for each applying school, delivered as services or assistance
-    rather than cash. Statewide it spent $285.4 million over FY2022-FY2025. [verified] What any one
+    rather than cash. Statewide it spent $297.4 million over FY2022-FY2026. [verified] What any one
     school received is not held. [open]
   appropriation_line: |
     Fund 3HQ0, ALI 200651, read from `crates/project/fixtures/catalog-line-items.csv` by fund and
@@ -136,10 +143,14 @@ figures:
     value: 48578449
     field: findings
     as_written: "**$48,578,449** in FY2025"
-  - key: project/eans-total-fy2022-fy2025
-    value: 285407838
+  - key: project/eans-actual-fy2026
+    value: 11997022
     field: findings
-    as_written: "**$285,407,838** over the four years"
+    as_written: "**$11,997,022** in FY2026"
+  - key: project/eans-total
+    value: 297404860
+    field: findings
+    as_written: "**$297,404,860** over the five years"
   - key: project/eans-adjusted-fy2023
     value: 254755326
     field: findings
@@ -148,10 +159,10 @@ figures:
     value: 64585482
     field: findings
     as_written: "**$64,585,482** for FY2025"
-  - key: project/eans-against-category-three-fy2022-fy2025
-    value: 0.305
+  - key: project/eans-against-category-three
+    value: 0.251
     field: findings
-    as_written: "**30.5%** of Category 3"
+    as_written: "**25.1%** of Category 3"
 links:
   - target: ../program.ont.yml
     relationship: instance-of
