@@ -1,10 +1,3 @@
----
-used-by:
-  - ../corpus/education-agency/northern-local-perry.yml
-  - ../corpus/education-agency/upper-arlington-city.yml
-  - ../corpus/formula-component/fsfp-special-education-weights.yml
-  - ../corpus/revenue-stream/idea-part-b.yml
----
 # IDEA Part B Allocations to Districts
 
 **Source.** Ohio Department of Education (now DEW), Special Education Data and Funding —

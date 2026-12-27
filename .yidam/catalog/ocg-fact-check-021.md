@@ -1,9 +1,3 @@
----
-used-by:
-  - ../corpus/education-agency/perrysburg-exempted-village.yml
-  - ../corpus/education-agency/toledo-city.yml
-  - ../corpus/metric/expenditure-per-equivalent-pupil.yml
----
 # OCG Ground Truth Fact-Check RL-2026-021 — Toledo–Perrysburg Special-Needs Spending
 
 **Source.** Ohio Common Ground Research Center, *Ground Truth* fact-check, "Do Ohio's Urban

@@ -1,7 +1,3 @@
----
-used-by:
-  - ../corpus/program/scholarship-donation-credit.yml
----
 # Table Y-1 — Ohio individual income tax credits by income class
 
 **Source.** Ohio Department of Taxation, Tax Analysis Division. One workbook per tax year:

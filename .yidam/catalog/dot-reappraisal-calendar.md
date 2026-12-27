@@ -1,7 +1,3 @@
----
-used-by:
-  - ../corpus/parameter/local-share-charge-off-millage.yml
----
 # Ohio's sexennial reappraisal and triennial update calendar
 
 **Source.** Ohio Department of Taxation, Tax Equalization Division, *Year of Sexennial

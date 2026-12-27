@@ -1,7 +1,3 @@
----
-used-by:
-  - ../corpus/parameter/career-technical-category-multiples.yml
----
 # Ohio Career-Technical Planning Districts
 
 **Source.** Ohio Department of Education and Workforce. `Ohio-CTPDs.pdf`, a single-page map with

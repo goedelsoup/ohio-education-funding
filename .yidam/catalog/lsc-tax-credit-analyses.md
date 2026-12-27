@@ -1,7 +1,3 @@
----
-used-by:
-  - ../corpus/program/scholarship-donation-credit.yml
----
 # LSC analyses of the scholarship donation credit
 
 **Source.** Ohio Legislative Service Commission. Three documents on R.C. 5747.73: the tax

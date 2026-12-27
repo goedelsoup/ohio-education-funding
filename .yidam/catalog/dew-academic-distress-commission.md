@@ -1,10 +1,3 @@
----
-used-by:
-  - ../corpus/education-agency/cleveland-municipal.yml
-  - ../corpus/intervention/academic-distress-commission.yml
-  - ../corpus/legislation/hb-33-2023.yml
-  - ../corpus/program/edchoice-scholarship.yml
----
 # Academic Distress Commission — the department's commission page
 
 **Source.** Ohio Department of Education and Workforce, Office of School and District Improvement,

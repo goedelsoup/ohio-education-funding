@@ -1,7 +1,3 @@
----
-used-by:
-  - ../corpus/model-policy/parental-choice-scholarship-act.yml
----
 # ALEC — Parental Choice Scholarship Program Act (Universal Eligibility)
 
 **Source.** American Legislative Exchange Council, model policy *The Parental Choice Scholarship

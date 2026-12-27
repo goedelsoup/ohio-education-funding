@@ -1,10 +1,3 @@
----
-used-by:
-  - ../corpus/draft-legislation/hb-643-136-introduced.yml
-  - ../corpus/formula-component/fsfp-transportation.yml
-  - ../corpus/legislation/hb-583-2022.yml
-  - ../corpus/litigation/derolph-i-1997.yml
----
 # Ohio session laws — the appropriation acts themselves
 
 **Source.** Ohio General Assembly, via the Legislative Information Systems service that backs

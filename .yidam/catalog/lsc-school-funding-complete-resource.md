@@ -1,8 +1,3 @@
----
-used-by:
-  - ../corpus/formula-component/charge-off-local-share.yml
-  - ../corpus/parameter/local-share-charge-off-millage.yml
----
 # LSC School Funding Complete Resource
 
 **Source.** Ohio Legislative Service Commission, *School Funding Complete Resource*.

@@ -1,10 +1,3 @@
----
-used-by:
-  - ../corpus/metric/performance-index.yml
-  - ../corpus/school/anton-grdina.yml
-  - ../corpus/school/barrington-road-elementary.yml
-  - ../corpus/school/sheridan-high-school.yml
----
 # Ohio School Report Cards — District Achievement Download
 
 **Source.** Ohio Department of Education and Workforce, Ohio School Report Cards, district-level

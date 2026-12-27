@@ -1,10 +1,3 @@
----
-used-by:
-  - ../corpus/education-agency/toledo-city.yml
-  - ../corpus/metric/expenditure-per-equivalent-pupil.yml
-  - ../corpus/metric/performance-index.yml
-  - ../corpus/metric/progress-value-added.yml
----
 # OCG White Paper No. 013 — Does Per-Pupil Spending Track Academic Performance?
 
 **Source.** Ohio Common Ground Research Center, White Paper No. 013, "Does Per-Pupil Spending

@@ -1,7 +1,3 @@
----
-used-by:
-  - ../corpus/program/edchoice-expansion.yml
----
 # Heritage Foundation — Education Freedom Report Card (2023, 2nd edition)
 
 **Source.** The Heritage Foundation, *2023 Education Freedom Report Card: State Rankings for

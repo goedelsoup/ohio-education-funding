@@ -1,7 +1,3 @@
----
-used-by:
-  - ../corpus/program/auxiliary-services.yml
----
 # Ohio Educational Directory System: nonpublic school extract
 
 **Source.** Ohio Department of Education and Workforce, **Ohio Educational Directory System

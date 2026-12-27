@@ -1,9 +1,3 @@
----
-used-by:
-  - ../corpus/formula-component/temporary-transitional-aid-guarantee.yml
-  - ../corpus/metric/general-fund-cash-balance.yml
-  - ../corpus/metric/per-pupil-operating-expenditure.yml
----
 # CPI-U all items — the Bureau of Labor Statistics flat file
 
 **Source.** U.S. Bureau of Labor Statistics, Consumer Price Index for All Urban Consumers, all

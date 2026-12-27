@@ -1,10 +1,3 @@
----
-used-by:
-  - ../corpus/draft-legislation/hb-96-136-as-introduced.yml
-  - ../corpus/draft-legislation/hb-96-136-as-passed-house.yml
-  - ../corpus/formula-component/fsfp-disadvantaged-pupil-impact-aid.yml
-  - ../corpus/legislation/hb-96-2025.yml
----
 # Fordham Institute — "Ohio House puts the brakes on Cupp-Patterson"
 
 **Source.** Thomas B. Fordham Institute (Ohio), commentary on the House-passed version of

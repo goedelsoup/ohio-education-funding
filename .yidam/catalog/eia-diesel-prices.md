@@ -1,7 +1,3 @@
----
-used-by:
-  - ../corpus/parameter/transportation-cost-rates.yml
----
 # Midwest No. 2 diesel retail prices — the EIA monthly series
 
 **Source.** U.S. Energy Information Administration, No. 2 Diesel Retail Prices, Midwest

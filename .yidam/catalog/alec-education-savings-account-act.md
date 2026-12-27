@@ -1,7 +1,3 @@
----
-used-by:
-  - ../corpus/model-policy/education-savings-account-act.yml
----
 # ALEC — Education Savings Account Act
 
 **Source.** American Legislative Exchange Council, model policy *The Education Savings Account

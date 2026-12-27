@@ -1,7 +1,3 @@
----
-used-by:
-  - ../corpus/program/emergency-assistance-to-nonpublic-schools.yml
----
 # United States public laws — the enrolled federal acts
 
 **Source.** U.S. Government Publishing Office, GovInfo, the *Public and Private Laws* collection.

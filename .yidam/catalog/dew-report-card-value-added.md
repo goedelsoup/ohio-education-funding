@@ -1,7 +1,3 @@
----
-used-by:
-  - ../corpus/metric/progress-value-added.yml
----
 # Ohio School Report Cards — District Value-Added Details
 
 **Source.** Ohio Department of Education and Workforce, Ohio School Report Cards, district-level

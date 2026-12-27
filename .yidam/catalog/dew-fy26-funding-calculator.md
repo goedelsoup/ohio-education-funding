@@ -1,7 +1,3 @@
----
-used-by:
-  - ../corpus/parameter/transportation-cost-rates.yml
----
 # FY26 TRAD State Foundation Funding Calculator — recovered from the archive
 
 **Source.** Ohio Department of Education and Workforce, Office of Budget and School Funding.

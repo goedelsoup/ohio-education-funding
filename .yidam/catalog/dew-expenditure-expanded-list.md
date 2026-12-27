@@ -1,7 +1,3 @@
----
-used-by:
-  - ../corpus/metric/expenditure-per-equivalent-pupil.yml
----
 # FY2025 Expenditure Expanded List
 
 **Source.** Ohio Department of Education and Workforce, FY2025 Expenditure Expanded List, file

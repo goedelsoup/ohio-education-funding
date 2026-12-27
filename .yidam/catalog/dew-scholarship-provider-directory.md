@@ -1,8 +1,3 @@
----
-used-by:
-  - ../corpus/program/autism-scholarship.yml
-  - ../corpus/program/jon-peterson-special-needs.yml
----
 # Ohio Scholarship Providers Interactive Directory — the list the statute requires, unread
 
 **Source.** Ohio Department of Education and Workforce, *Ohio Scholarship Providers Interactive

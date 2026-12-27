@@ -1,7 +1,3 @@
----
-used-by:
-  - ../corpus/program/scholarship-donation-credit.yml
----
 # Tax Expenditure Report
 
 **Source.** Ohio Department of Taxation, Tax Analysis Division, published with the executive
